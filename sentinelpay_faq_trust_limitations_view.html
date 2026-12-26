@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+﻿<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SentinelPay — FAQ &amp; Trust Limitations View</title>
+  <title>SentinelPay â€” FAQ &amp; Trust Limitations View</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -167,10 +167,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="../sentinelpay-landing/SentinelPayLanding.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change">
             <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Back to Overview</span>
           </a>
-          <button type="button" onclick="openReleaseModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:opacity-90 transition-opacity duration-state-change">
-            <i data-lucide="smartphone" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Download for Android</span>
-          </button>
+          <a href="https://github.com/saksham194567-bit/Sentinalpay/releases/download/v0.1.0/app-debug.apk" download="SentinelPay-debug-v0.1.0.apk"></a>
         </div>
 
         <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface border border-outline-variant">
@@ -321,10 +318,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <a href="../product-simulator/ProductSimulator.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary transition-colors font-label text-label-lg">
               Open Scenario Simulator
             </a>
-            <button type="button" onclick="openReleaseModal()" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">
-              <i data-lucide="smartphone" class="w-4 h-4" aria-hidden="true"></i>
-              Download for Android
-            </button>
+            <a href="https://github.com/saksham194567-bit/Sentinalpay/releases/download/v0.1.0/app-debug.apk" download="SentinelPay-debug-v0.1.0.apk"></a>
           </div>
         </div>
       </section>
@@ -339,7 +333,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <circle cx="16" cy="15.5" r="2.6" fill="#61E6FF"></circle>
           </svg>
           <span class="font-title text-title-md tracking-widest text-on-surface font-semibold">SENTINELPAY</span>
-          <span class="font-mono-tech text-label-sm text-on-surface-variant ml-gutter-sm">Android 10+ · Pre-release · Privacy-first</span>
+          <span class="font-mono-tech text-label-sm text-on-surface-variant ml-gutter-sm">Android 10+ Â· Pre-release Â· Privacy-first</span>
         </div>
         <div class="flex flex-wrap items-center gap-gutter-lg">
           <a href="../sentinelpay-landing/SentinelPayLanding.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Product Overview</a>
@@ -355,15 +349,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
         </button>
         <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono-tech text-label-sm uppercase mb-gutter-md">
-          Early Access · Android
+          Early Access Â· Android
         </div>
         <h2 id="release-modal-title" class="font-headline text-headline-md text-on-surface mb-gutter-sm">SentinelPay for Android is in pre-release</h2>
         <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
-          The official signed APK and Google Play listing are being finalized. We never publish unverified download mirrors.
+          Install the debug build to test offline risk checks, payee comparison, and the Reports section.
         </p>
         <div class="p-gutter-md rounded-lg bg-surface-container border border-outline-variant mb-gutter-lg">
           <p class="font-mono-tech text-label-sm text-on-surface-variant">Target requirement: Android 10 or newer</p>
-          <p class="font-mono-tech text-label-sm text-primary mt-gutter-xs">Release status: Coming soon</p>
+          <p class="font-mono-tech text-label-sm text-primary mt-gutter-xs">Release status: Pre-release (debug APK)</p>
         </div>
         <button type="button" onclick="closeReleaseModal()" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">
           Got it
@@ -453,7 +447,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           id: 'stop-fraud',
           cat: 'Security Scope',
           q: 'Can it automatically stop every bank fraud?',
-          a: 'No. SentinelPay provides evidence-based warnings and verification guidance—it does not intercept, freeze, or block transactions inside your banking app, and no tool can guarantee 100% fraud prevention.'
+          a: 'No. SentinelPay provides evidence-based warnings and verification guidanceâ€”it does not intercept, freeze, or block transactions inside your banking app, and no tool can guarantee 100% fraud prevention.'
         },
         {
           id: 'permissions-sms',

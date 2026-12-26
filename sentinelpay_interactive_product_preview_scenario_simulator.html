@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+﻿<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SentinelPay — Interactive Product Preview &amp; Scenario Simulator</title>
+  <title>SentinelPay â€” Interactive Product Preview &amp; Scenario Simulator</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -176,10 +176,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="../sentinelpay-landing/SentinelPayLanding.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change">
             <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Back to Overview</span>
           </a>
-          <button type="button" onclick="openReleaseModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:opacity-90 transition-opacity duration-state-change">
-            <i data-lucide="smartphone" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold whitespace-nowrap">Download for Android</span>
-          </button>
+          <a href="https://github.com/saksham194567-bit/Sentinalpay/releases/download/v0.1.0/app-debug.apk" download="SentinelPay-debug-v0.1.0.apk"></a>
         </div>
 
         <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface border border-outline-variant">
@@ -210,7 +207,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="max-w-3xl">
             <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant mb-gutter-md">
               <span class="w-2 h-2 rounded-full bg-primary"></span>
-              <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Interactive Product Preview · Synthetic Data Only</span>
+              <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Interactive Product Preview Â· Synthetic Data Only</span>
             </div>
             <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-surface mb-gutter-md">
               Test how SentinelPay evaluates payment risk.
@@ -283,7 +280,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <circle cx="16" cy="15.5" r="2.6" fill="#61E6FF"></circle>
           </svg>
           <span class="font-title text-title-md tracking-widest text-on-surface font-semibold">SENTINELPAY</span>
-          <span class="font-mono-tech text-label-sm text-on-surface-variant ml-gutter-sm">Android 10+ · Pre-release simulator · Privacy-first</span>
+          <span class="font-mono-tech text-label-sm text-on-surface-variant ml-gutter-sm">Android 10+ Â· Pre-release simulator Â· Privacy-first</span>
         </div>
         <div class="flex flex-wrap items-center gap-gutter-lg">
           <a href="../sentinelpay-landing/SentinelPayLanding.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Product Overview</a>
@@ -300,15 +297,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
         </button>
         <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono-tech text-label-sm uppercase mb-gutter-md">
-          Early Access · Android
+          Early Access Â· Android
         </div>
         <h2 id="release-modal-title" class="font-headline text-headline-md text-on-surface mb-gutter-sm">SentinelPay for Android is in pre-release</h2>
         <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
-          The official signed APK and Google Play listing are being finalized. We never publish unverified download mirrors.
+          Install the debug build to test offline risk checks, payee comparison, and the Reports section.
         </p>
         <div class="p-gutter-md rounded-lg bg-surface-container border border-outline-variant mb-gutter-lg">
           <p class="font-mono-tech text-label-sm text-on-surface-variant">Target requirement: Android 10 or newer</p>
-          <p class="font-mono-tech text-label-sm text-primary mt-gutter-xs">Release status: Coming soon</p>
+          <p class="font-mono-tech text-label-sm text-primary mt-gutter-xs">Release status: Pre-release (debug APK)</p>
         </div>
         <button type="button" onclick="closeReleaseModal()" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg font-semibold hover:opacity-90 transition-opacity">
           Got it
@@ -380,7 +377,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           id: 'suspicious-link',
           shortLabel: '1. Suspicious request',
           title: 'Urgent: Delivery Fee Required',
-          sender: '+1 (555) 019-4820 · Unverified SMS',
+          sender: '+1 (555) 019-4820 Â· Unverified SMS',
           amount: '$42.50',
           statusBadge: 'HIGH RISK',
           statusClass: 'bg-error-container text-on-error-container border-error',
@@ -416,7 +413,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         {
           id: 'changed-supplier',
           shortLabel: '2. Changed supplier',
-          title: 'Invoice #INV-2026-049 · Apex Studio Supply',
+          title: 'Invoice #INV-2026-049 Â· Apex Studio Supply',
           sender: 'billing@apexstudiosupply.example',
           amount: '$1,840.00',
           statusBadge: 'HIGH RISK',
@@ -424,7 +421,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           statusIcon: 'file-warning',
           category: 'Changed Beneficiary Details',
           message: 'Please settle Invoice #INV-2026-049 ($1,840.00) to our updated beneficiary IBAN ending in 8841 (previously 3910).',
-          highlightedField: { label: 'Beneficiary IBAN', value: '•••• •••• •••• 8841', note: 'Changed from verified •••• 3910' },
+          highlightedField: { label: 'Beneficiary IBAN', value: 'â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 8841', note: 'Changed from verified â€¢â€¢â€¢â€¢ 3910' },
           explanation: 'The supplier name matches a verified payee stored on your device, but the bank account number has changed without prior confirmation.',
           actionTitle: 'Confirm via a previously trusted phone number',
           actionSteps: [
@@ -440,20 +437,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ],
           payeeDiff: [
             { field: 'Supplier Name', verified: 'Apex Studio Supply', incoming: 'Apex Studio Supply', match: true },
-            { field: 'Beneficiary IBAN', verified: 'DE89 •••• •••• 3910', incoming: 'DE89 •••• •••• 8841', match: false },
+            { field: 'Beneficiary IBAN', verified: 'DE89 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 3910', incoming: 'DE89 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 8841', match: false },
             { field: 'Invoice Reference', verified: 'Monthly retainer pattern', incoming: '#INV-2026-049', match: true }
           ],
           rules: [
             { name: 'Local Trusted Payee Diff', scope: 'On-device', result: 'Mismatch on IBAN suffix' },
             { name: 'Invoice Pattern Comparison', scope: 'On-device', result: 'Matches known supplier name' },
-            { name: 'Encrypted Local History', scope: 'On-device', result: '4 prior payments to •••• 3910' },
+            { name: 'Encrypted Local History', scope: 'On-device', result: '4 prior payments to â€¢â€¢â€¢â€¢ 3910' },
             { name: 'External Sender Auth Check', scope: 'Requires connectivity', resultOnline: 'Reply-to mismatch detected', resultOffline: 'Skipped (offline mode)' }
           ]
         },
         {
           id: 'impersonation',
           shortLabel: '3. Executive impersonation',
-          title: 'Urgent Wire Request — "Jordan Vance"',
+          title: 'Urgent Wire Request â€” "Jordan Vance"',
           sender: 'jordan.vance.exec@mail-relay[.]example',
           amount: '$3,250.00',
           statusBadge: 'HIGH RISK',
@@ -472,26 +469,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           evidence: [
             { label: 'Domain mismatch', detail: 'External relay domain used', severity: 'High' },
             { label: 'Call avoidance', detail: '"Can\'t take calls" isolation cue', severity: 'High' },
-            { label: 'First-time account', detail: 'Account •••• 7720 not in payees', severity: 'Medium' },
+            { label: 'First-time account', detail: 'Account â€¢â€¢â€¢â€¢ 7720 not in payees', severity: 'Medium' },
             { label: 'Urgency pressure', detail: 'Immediate transfer requested', severity: 'High' }
           ],
           payeeDiff: [
             { field: 'Display Name', verified: 'Jordan Vance (Directory)', incoming: 'Jordan Vance', match: true },
             { field: 'Sender Domain', verified: '@company.example', incoming: '@mail-relay[.]example', match: false },
-            { field: 'Recipient Account', verified: 'Not in approved vendors', incoming: '•••• 7720 (New)', match: false }
+            { field: 'Recipient Account', verified: 'Not in approved vendors', incoming: 'â€¢â€¢â€¢â€¢ 7720 (New)', match: false }
           ],
           rules: [
             { name: 'Contact Domain Cross-Check', scope: 'On-device', result: 'Flagged (external relay domain)' },
             { name: 'Isolation & Urgency Cues', scope: 'On-device', result: 'Flagged ("can\'t take calls")' },
-            { name: 'Local Vendor Registry', scope: 'On-device', result: 'Account •••• 7720 unknown' },
+            { name: 'Local Vendor Registry', scope: 'On-device', result: 'Account â€¢â€¢â€¢â€¢ 7720 unknown' },
             { name: 'Threat Feed Sync', scope: 'Requires connectivity', resultOnline: 'Relay domain flagged', resultOffline: 'Using cached local rules' }
           ]
         },
         {
           id: 'insufficient',
           shortLabel: '4. Insufficient data',
-          title: 'Shared dinner split — Alex M.',
-          sender: 'Local transfer request · #DINNER-26',
+          title: 'Shared dinner split â€” Alex M.',
+          sender: 'Local transfer request Â· #DINNER-26',
           amount: '$28.00',
           statusBadge: 'INSUFFICIENT DATA',
           statusClass: 'bg-warning-container text-on-warning-container border-warning',
@@ -499,7 +496,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           category: 'Insufficient Information to Verify',
           message: 'Transfer request for $28.00 to account ending in 1104 with reference #DINNER-26.',
           highlightedField: { label: 'Recipient status', value: 'First-time payee', note: 'No local history on device' },
-          explanation: 'No scam indicators or urgency phrases were detected, but SentinelPay cannot confirm who owns a first-time bank account—especially offline.',
+          explanation: 'No scam indicators or urgency phrases were detected, but SentinelPay cannot confirm who owns a first-time bank accountâ€”especially offline.',
           actionTitle: 'Confirm account digits directly with Alex',
           actionSteps: [
             'Verify the last 4 digits (1104) with Alex in person or via a known chat.',
@@ -513,7 +510,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ],
           payeeDiff: [
             { field: 'Recipient Name', verified: 'No local record yet', incoming: 'Alex M.', match: false },
-            { field: 'Account Suffix', verified: 'Unverified', incoming: '•••• 1104', match: false },
+            { field: 'Account Suffix', verified: 'Unverified', incoming: 'â€¢â€¢â€¢â€¢ 1104', match: false },
             { field: 'Threat Signals', verified: 'Clean heuristic baseline', incoming: 'None detected', match: true }
           ],
           rules: [
@@ -688,7 +685,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                           e('span', { className: 'font-title text-title-md text-on-surface' }, 'Apex Studio Supply'),
                           e('span', { className: 'font-mono-tech text-label-sm text-success' }, 'VERIFIED')
                         ),
-                        e('p', { className: 'font-mono-tech text-label-sm text-on-surface-variant mt-gutter-xs' }, 'IBAN: DE89 •••• •••• 3910')
+                        e('p', { className: 'font-mono-tech text-label-sm text-on-surface-variant mt-gutter-xs' }, 'IBAN: DE89 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 3910')
                       ),
                       e('div', { className: 'p-gutter-md rounded-lg bg-surface-container border border-outline-variant' },
                         e('div', { className: 'flex items-center justify-between' },
@@ -894,7 +891,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               e('span', { className: 'font-mono-tech text-label-sm text-primary uppercase' }, 'Interactive Sandbox'),
               e('h2', { className: 'font-headline text-headline-md text-on-surface mt-gutter-xs' }, 'Test your own synthetic payment message')
             ),
-            e('span', { className: 'font-mono-tech text-label-sm text-on-surface-variant' }, 'Runs 100% in your browser · No data sent')
+            e('span', { className: 'font-mono-tech text-label-sm text-on-surface-variant' }, 'Runs 100% in your browser Â· No data sent')
           ),
           e('div', { className: 'grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start' },
             e('div', { className: 'lg:col-span-7 space-y-gutter-md' },
