@@ -1,0 +1,1495 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SentinelPay — On-Device Financial Security for Android</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#61E6FF',
+        'on-primary': '#001F25',
+        'primary-container': '#00363E',
+        'on-primary-container': '#A3EEFF',
+        'secondary': '#6B8CFF',
+        'on-secondary': '#001550',
+        'secondary-container': '#00277F',
+        'on-secondary-container': '#DCE1FF',
+        'surface': '#07090D',
+        'surface-container-low': '#0A0D13',
+        'surface-container': '#0D1119',
+        'surface-container-high': '#131A25',
+        'surface-container-highest': '#1A2332',
+        'on-surface': '#F5F7FB',
+        'on-surface-variant': '#9BA6B8',
+        'outline': '#546164',
+        'outline-variant': '#263235',
+        'success': '#4CAF82',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#93F6C4',
+        'error': '#E05A5A',
+        'on-error': '#410006',
+        'error-container': '#68000F',
+        'on-error-container': '#FFDAD8',
+        'warning': '#D0A62C',
+        'on-warning': '#251A00',
+        'warning-container': '#3E2E00',
+        'on-warning-container': '#FFDF95',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '80px',
+        'section-lg': '120px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1.0px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '350ms',
+        'scroll-scrub': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'scroll-scrub': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'scroll-scrub': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body {
+      background-color: #07090D;
+      color: #F5F7FB;
+      font-family: "Inter", sans-serif;
+      overflow-x: hidden;
+    }
+    .font-mono-tech {
+      font-family: "Spline Sans Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .glass-panel {
+      background: rgba(19, 26, 37, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .titanium-border {
+      border: 1px solid rgba(97, 230, 255, 0.14);
+      box-shadow: inset 0 1px 0 0 rgba(245, 247, 251, 0.06), 0 24px 60px -15px rgba(0, 0, 0, 0.85);
+    }
+    .hero-atmosphere {
+      background:
+        radial-gradient(60% 55% at 72% 45%, rgba(97, 230, 255, 0.09) 0%, rgba(107, 140, 255, 0.04) 45%, rgba(7, 9, 13, 0) 75%),
+        radial-gradient(45% 40% at 20% 25%, rgba(107, 140, 255, 0.06) 0%, rgba(7, 9, 13, 0) 70%);
+    }
+    .subtle-grain {
+      background-image: radial-gradient(rgba(245, 247, 251, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .nav-scrolled {
+      background: rgba(7, 9, 13, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(38, 50, 53, 0.8);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow { animation: none; }
+      * { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- GLOBAL STICKY NAVIGATION -->
+    <header id="global-nav" class="fixed top-0 inset-x-0 z-50 transition-colors duration-surface-enter">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Brand Mark & Wordmark -->
+        <a href="#hero" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 2.5L27 6.8V15.2C27 22.1 22.3 27.9 16 29.5C9.7 27.9 5 22.1 5 15.2V6.8L16 2.5Z" stroke="#61E6FF" stroke-width="1.6" fill="#0D1119"></path>
+            <path d="M16 6.2L23.5 9.2V15.1C23.5 20.1 20.3 24.4 16 25.8C11.7 24.4 8.5 20.1 8.5 15.1V9.2L16 6.2Z" stroke="#263235" stroke-width="1.2"></path>
+            <circle cx="16" cy="15.5" r="2.6" fill="#61E6FF"></circle>
+          </svg>
+          <span data-design-text-token="title-md" class="font-title text-title-md tracking-widest text-on-surface font-semibold">SENTINELPAY</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="#storytelling" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Product</a>
+          <a href="#features" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">How it works</a>
+          <a href="#privacy-section" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Privacy</a>
+          <a href="#architecture" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Security</a>
+          <a href="#faq" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">FAQ</a>
+        </nav>
+
+        <!-- Nav CTAs -->
+        <div class="hidden md:flex items-center gap-gutter-sm shrink-0">
+          <a href="#interactive-demo" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Explore protection</span>
+          </a>
+          <button type="button" onclick="openReleaseModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">android</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold whitespace-nowrap">Download for Android</span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface border border-outline-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" hidden class="lg:hidden bg-surface-container border-b border-outline-variant px-gutter-md py-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <a href="#storytelling" onclick="toggleMobileMenu()" class="font-label text-label-lg text-on-surface py-gutter-xs">Product</a>
+          <a href="#features" onclick="toggleMobileMenu()" class="font-label text-label-lg text-on-surface py-gutter-xs">How it works</a>
+          <a href="#privacy-section" onclick="toggleMobileMenu()" class="font-label text-label-lg text-on-surface py-gutter-xs">Privacy</a>
+          <a href="#architecture" onclick="toggleMobileMenu()" class="font-label text-label-lg text-on-surface py-gutter-xs">Security</a>
+          <a href="#faq" onclick="toggleMobileMenu()" class="font-label text-label-lg text-on-surface py-gutter-xs">FAQ</a>
+          <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-sm">
+            <button type="button" onclick="openReleaseModal(); toggleMobileMenu();" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary font-semibold">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">android</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Download for Android</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. HERO SECTION — CINEMATIC 3D OPENING -->
+      <section id="hero" class="relative min-h-[1024px] hero-atmosphere pt-24 pb-section-md flex items-center overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="absolute inset-0 subtle-grain pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto w-full px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center relative z-10">
+
+          <!-- Left Column: Editorial Copy & CTAs -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg text-left">
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-primary">
+              <span class="w-2 h-2 rounded-full bg-primary"></span>
+              <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm uppercase">Native Android · Offline-first checks</span>
+            </span>
+
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+              Your money deserves a smarter shield.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Meet SentinelPay. On-device financial protection designed to help you spot suspicious payment requests, identify risky changes, and make safer decisions.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md w-full sm:w-auto pt-gutter-xs">
+              <button type="button" onclick="openReleaseModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">android</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold">Download for Android</span>
+              </button>
+
+              <a href="#storytelling" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">See how it works</span>
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_downward</span>
+              </a>
+            </div>
+
+            <p data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-on-surface-variant pt-gutter-xs">
+              Native Android · Offline-first checks · Privacy-focused
+            </p>
+          </div>
+
+          <!-- Right Column: 3D Metallic Shield + Sculptural Smartphone -->
+          <div class="lg:col-span-6 relative flex items-center justify-center">
+            <div id="hero-3d-container" class="relative w-full h-[420px] sm:h-[520px] lg:h-[600px] rounded-xl overflow-hidden flex items-center justify-center">
+              <!-- WebGL Canvas mounts here -->
+              <canvas id="hero-webgl-canvas" class="w-full h-full block"></canvas>
+
+              <!-- Static Polished Fallback (visible if WebGL unavailable) -->
+              <div id="hero-static-fallback" hidden class="absolute inset-0 flex items-center justify-center p-gutter-lg">
+                <div class="relative flex items-center justify-center w-full max-w-md aspect-square">
+                  <svg viewBox="0 0 360 360" class="w-full h-full drop-shadow-2xl" aria-label="SentinelPay 3D Titanium Shield and Smartphone">
+                    <defs>
+                      <linearGradient id="tiFrame" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#3C494C"></stop>
+                        <stop offset="50%" stop-color="#1A2332"></stop>
+                        <stop offset="100%" stop-color="#0D1119"></stop>
+                      </linearGradient>
+                      <radialGradient id="cyanCore" cx="50%" cy="48%" r="45%">
+                        <stop offset="0%" stop-color="#61E6FF" stop-opacity="0.35"></stop>
+                        <stop offset="100%" stop-color="#07090D" stop-opacity="0"></stop>
+                      </radialGradient>
+                    </defs>
+                    <circle cx="180" cy="180" r="140" fill="url(#cyanCore)"></circle>
+                    <rect x="195" y="55" width="115" height="225" rx="18" fill="#0D1119" stroke="#546164" stroke-width="2"></rect>
+                    <rect x="203" y="65" width="99" height="205" rx="12" fill="#131A25"></rect>
+                    <path d="M145 48L225 80V158C225 224 188 278 145 296C102 278 65 224 65 158V80L145 48Z" fill="url(#tiFrame)" stroke="#61E6FF" stroke-width="2"></path>
+                    <path d="M145 72L203 95V155C203 206 175 248 145 263C115 248 87 206 87 155V95L145 72Z" fill="#07090D" fill-opacity="0.82" stroke="#263235" stroke-width="1.5"></path>
+                    <circle cx="145" cy="160" r="16" fill="#61E6FF" fill-opacity="0.2" stroke="#61E6FF" stroke-width="1.5"></circle>
+                    <circle cx="145" cy="160" r="5" fill="#61E6FF"></circle>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Floating HUD Card Overlay (accessible HTML layer) -->
+              <div class="pointer-events-none absolute bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:w-72 glass-panel titanium-border rounded-lg p-gutter-md animate-float-slow">
+                <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-error uppercase flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-label-sm" aria-hidden="true">warning</span>
+                    Changed Payee
+                  </span>
+                  <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-on-surface-variant">ON-DEVICE</span>
+                </div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-gutter-xs">IBAN differs from verified record</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Verify independently with supplier before sending.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. SCROLL-DRIVEN 3D STORYTELLING (6 SCENES) -->
+      <section id="storytelling" class="relative bg-surface-container-low border-t border-outline-variant py-section-lg">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl">
+          <div class="mb-section-sm max-w-2xl">
+            <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Continuous Product Narrative</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface mt-gutter-sm text-balance">
+              How SentinelPay protects every decision.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Sticky 3D / Visual Narrative Stage (Desktop) -->
+            <div class="lg:col-span-6 lg:sticky lg:top-28">
+              <div id="story-stage" class="relative rounded-xl bg-surface-container border border-outline-variant p-gutter-lg sm:p-gutter-xl min-h-[420px] flex flex-col justify-between overflow-hidden titanium-border">
+                <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+                  <span id="story-scene-badge" data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">SCENE 01 / 06 · THE THREAT</span>
+                  <span id="story-connectivity-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant font-mono-tech text-label-sm text-success">
+                    <span class="w-2 h-2 rounded-full bg-success"></span>
+                    <span id="story-connectivity-text">LOCAL ENGINE READY</span>
+                  </span>
+                </div>
+
+                <!-- Dynamic 3D-Styled Stage Canvas -->
+                <div class="my-gutter-lg flex-1 flex items-center justify-center relative">
+                  <canvas id="story-webgl-canvas" class="w-full h-64 sm:h-72 block rounded-lg"></canvas>
+
+                  <!-- Scene Overlay Card that morphs per active scene -->
+                  <div id="story-overlay-card" class="absolute inset-x-2 bottom-2 bg-surface-container-high/95 titanium-border rounded-lg p-gutter-md transition-opacity duration-surface-enter">
+                    <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                      <span id="story-card-tag" data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-error uppercase">INCOMING REQUEST · SYNTHETIC</span>
+                      <span id="story-card-score" data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-on-surface-variant">3 INDICATORS</span>
+                    </div>
+                    <p id="story-card-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Urgent invoice update — Northwind Logistics</p>
+                    <p id="story-card-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Beneficiary account ending in 8841 does not match your saved supplier profile.</p>
+                  </div>
+                </div>
+
+                <!-- Scene Progress Bar -->
+                <div class="grid grid-cols-6 gap-gutter-xs pt-gutter-sm" aria-hidden="true">
+                  <div data-progress-bar="0" class="h-1 rounded-full bg-primary transition-colors duration-state-change"></div>
+                  <div data-progress-bar="1" class="h-1 rounded-full bg-outline-variant transition-colors duration-state-change"></div>
+                  <div data-progress-bar="2" class="h-1 rounded-full bg-outline-variant transition-colors duration-state-change"></div>
+                  <div data-progress-bar="3" class="h-1 rounded-full bg-outline-variant transition-colors duration-state-change"></div>
+                  <div data-progress-bar="4" class="h-1 rounded-full bg-outline-variant transition-colors duration-state-change"></div>
+                  <div data-progress-bar="5" class="h-1 rounded-full bg-outline-variant transition-colors duration-state-change"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6 Scroll Chapters -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-xl">
+              <!-- Scene 1 -->
+              <article data-story-scene="0" class="story-chapter p-gutter-lg sm:p-gutter-xl rounded-xl bg-surface-container border border-primary/40 transition-colors duration-surface-enter">
+                <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Scene 1 · The threat</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-gutter-sm mb-gutter-md">
+                  Suspicious requests arrive disguised as routine business.
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mb-gutter-md">
+                  A misleading payment request or altered invoice arrives in your messages. SentinelPay surfaces subtle anomalies before you open your banking app.
+                </p>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span class="px-gutter-sm py-gutter-xs rounded-md bg-surface-container-high border border-outline-variant font-mono-tech text-label-sm text-error">Urgency cue</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-md bg-surface-container-high border border-outline-variant font-mono-tech text-label-sm text-warning">New sender</span>
+                </div>
+              </article>
+
+              <!-- Scene 2 -->
+              <article data-story-scene="1" class="story-chapter p-gutter-lg sm:p-gutter-xl rounded-xl bg-surface-container border border-outline-variant transition-colors duration-surface-enter">
+                <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Scene 2 · The analysis</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-gutter-sm mb-gutter-md">
+                  Understand the risk before you act.
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mb-gutter-md">
+                  Clear evidence, understandable warnings, and safer next steps—without requiring every check to depend on a cloud service.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <div class="p-gutter-sm rounded-md bg-surface-container-high border border-outline-variant font-label text-label-lg text-on-surface">Unverified beneficiary</div>
+                  <div class="p-gutter-sm rounded-md bg-surface-container-high border border-outline-variant font-label text-label-lg text-on-surface">Changed payment details</div>
+                  <div class="p-gutter-sm rounded-md bg-surface-container-high border border-outline-variant font-label text-label-lg text-on-surface">Suspicious urgency</div>
+                  <div class="p-gutter-sm rounded-md bg-surface-container-high border border-outline-variant font-label text-label-lg text-on-surface">Unknown destination</div>
+                </div>
+              </article>
+
+              <!-- Scene 3 -->
+              <article data-story-scene="2" class="story-chapter p-gutter-lg sm:p-gutter-xl rounded-xl bg-surface-container border border-outline-variant transition-colors duration-surface-enter">
+                <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Scene 3 · The decision</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-gutter-sm mb-gutter-md">
+                  Spot the details that matter.
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mb-gutter-md">
+                  When an invoice&#39;s beneficiary details differ from a previously verified supplier record, SentinelPay highlights the exact changed field, expands the evidence panel, and recommends an independent verification step—leaving you in control of your banking app.
+                </p>
+                <div class="p-gutter-md rounded-lg bg-error-container/40 border border-error/50 flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-error shrink-0" aria-hidden="true">fact_check</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Recommended: Call the supplier on a previously saved number to confirm the IBAN change.</span>
+                </div>
+              </article>
+
+              <!-- Scene 4 -->
+              <article data-story-scene="3" class="story-chapter p-gutter-lg sm:p-gutter-xl rounded-xl bg-surface-container border border-outline-variant transition-colors duration-surface-enter">
+                <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Scene 4 · The offline-first core</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-gutter-sm mb-gutter-md">
+                  Protection that doesn&#39;t depend on a constant connection.
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mb-gutter-md">
+                  Core checks use available on-device data. Fresh threat intelligence and external verification may require connectivity.
+                </p>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <div class="p-gutter-sm rounded-md bg-surface-container-high border border-outline-variant font-mono-tech text-label-sm text-success">Local risk rules</div>
+                  <div class="p-gutter-sm rounded-md bg-surface-container-high border border-outline-variant font-mono-tech text-label-sm text-success">Trusted payees</div>
+                  <div class="p-gutter-sm rounded-md bg-surface-container-high border border-outline-variant font-mono-tech text-label-sm text-success">Stored threat indicators</div>
+                  <div class="p-gutter-sm rounded-md bg-surface-container-high border border-outline-variant font-mono-tech text-label-sm text-success">Encrypted local records</div>
+                </div>
+              </article>
+
+              <!-- Scene 5 -->
+              <article id="privacy-section" data-story-scene="4" class="story-chapter p-gutter-lg sm:p-gutter-xl rounded-xl bg-surface-container border border-outline-variant transition-colors duration-surface-enter">
+                <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Scene 5 · Privacy</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-gutter-sm mb-gutter-md">
+                  Your financial privacy comes first.
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mb-gutter-md">
+                  Designed to minimize data sharing and keep core checks on your device. Sensitive payment records stay inside your local Android boundary, separate from optional signed threat-data updates.
+                </p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm text-on-surface font-label text-label-lg">
+                  <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">memory</span> Local processing</li>
+                  <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">shield_lock</span> Minimal data collection</li>
+                  <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">tune</span> User-controlled permissions</li>
+                  <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">system_update</span> Optional security updates</li>
+                </ul>
+              </article>
+
+              <!-- Scene 6 -->
+              <article data-story-scene="5" class="story-chapter p-gutter-lg sm:p-gutter-xl rounded-xl bg-surface-container border border-outline-variant transition-colors duration-surface-enter">
+                <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Scene 6 · Product reveal</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-gutter-sm mb-gutter-md">
+                  Meet your everyday financial security companion.
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mb-gutter-md">
+                  Clear warnings. Evidence-based checks. More informed financial decisions—organized into Protection overview, Payment checker, Trusted payees, Risk findings, Case history, and Offline status.
+                </p>
+                <button type="button" onclick="openReleaseModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary font-semibold hover:opacity-90 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Get SentinelPay for Android</span>
+                </button>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PRODUCT FEATURE SECTIONS (A-E) -->
+      <section id="features" class="py-section-lg bg-surface border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-section-md">
+
+          <!-- Feature A -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Feature A · Payment risk checks</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+                Question the change. Not just the message.
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Compare incoming payment requests and invoices directly against previously verified supplier records stored on your phone. When a beneficiary name or account number shifts, SentinelPay isolates the discrepancy.
+              </p>
+            </div>
+            <div class="lg:col-span-6">
+              <div class="p-gutter-lg sm:p-gutter-xl rounded-xl bg-surface-container border border-outline-variant titanium-border">
+                <div class="flex items-center justify-between mb-gutter-md pb-gutter-sm border-b border-outline-variant">
+                  <span class="font-mono-tech text-label-sm text-on-surface-variant">INVOICE #INV-2026-049</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-mono-tech text-label-sm">FIELD CHANGED</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="p-gutter-md rounded-lg bg-surface-container-high border border-outline-variant">
+                    <span class="font-mono-tech text-label-sm text-success uppercase">Verified Record</span>
+                    <p class="font-title text-title-md text-on-surface mt-gutter-xs">Apex Studio Supply</p>
+                    <p class="font-mono-tech text-label-sm text-on-surface-variant mt-gutter-xs">IBAN •••• 3910</p>
+                  </div>
+                  <div class="p-gutter-md rounded-lg bg-error-container/30 border border-error">
+                    <span class="font-mono-tech text-label-sm text-error uppercase">Incoming Request</span>
+                    <p class="font-title text-title-md text-on-surface mt-gutter-xs">Apex Studio Supply</p>
+                    <p class="font-mono-tech text-label-sm text-error mt-gutter-xs">IBAN •••• 8841 (Mismatch)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature B -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 lg:order-2 flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Feature B · Scam and message analysis</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+                See the warning signs clearly.
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Inspect suspicious language patterns, impersonation indicators, and link destination risks in one transparent scan—without opaque scores.
+              </p>
+            </div>
+            <div class="lg:col-span-6 lg:order-1">
+              <div class="p-gutter-lg sm:p-gutter-xl rounded-xl bg-surface-container border border-outline-variant titanium-border flex flex-col gap-gutter-md">
+                <div class="p-gutter-md rounded-lg bg-surface-container-high border border-primary/30">
+                  <p class="font-body text-body-md text-on-surface">&#34;Final notice: Your parcel fee is overdue. Confirm payment within 2 hours at pay-express-verify[.]example&#34;</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                  <div class="p-gutter-sm rounded-md bg-surface-container-high border border-outline-variant">
+                    <span class="font-mono-tech text-label-sm text-error">Urgency pressure</span>
+                    <p class="font-body text-label-lg text-on-surface-variant mt-gutter-xs">2-hour deadline</p>
+                  </div>
+                  <div class="p-gutter-sm rounded-md bg-surface-container-high border border-outline-variant">
+                    <span class="font-mono-tech text-label-sm text-error">Lookalike domain</span>
+                    <p class="font-body text-label-lg text-on-surface-variant mt-gutter-xs">Unverified host</p>
+                  </div>
+                  <div class="p-gutter-sm rounded-md bg-surface-container-high border border-outline-variant">
+                    <span class="font-mono-tech text-label-sm text-warning">Impersonation</span>
+                    <p class="font-body text-label-lg text-on-surface-variant mt-gutter-xs">Generic greeting</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature C -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Feature C · Offline-first design</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+                Essential checks, even when you&#39;re offline.
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Checks powered by installed risk rules, your trusted payee list, and cached threat indicators continue working without mobile signal or Wi-Fi.
+              </p>
+            </div>
+            <div class="lg:col-span-6">
+              <div class="p-gutter-lg sm:p-gutter-xl rounded-xl bg-surface-container border border-outline-variant titanium-border flex items-center justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-mono-tech text-label-sm w-fit">
+                    <span class="material-symbols-outlined text-label-sm" aria-hidden="true">cloud_off</span>
+                    OFFLINE MODE ACTIVE
+                  </span>
+                  <p class="font-title text-title-lg text-on-surface">Local rules &amp; payee cache ready</p>
+                  <p class="font-body text-body-md text-on-surface-variant">Last signed threat-data sync: Today, 08:15</p>
+                </div>
+                <span class="material-symbols-outlined text-display-md text-primary shrink-0" aria-hidden="true">smartphone</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature D -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 lg:order-2 flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Feature D · Privacy and control</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+                Security should respect your boundaries.
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Explicit Android permissions, minimal data collection, and complete user control over optional monitoring. Nothing is uploaded in the background without your consent.
+              </p>
+            </div>
+            <div class="lg:col-span-6 lg:order-1">
+              <div class="p-gutter-lg sm:p-gutter-xl rounded-xl bg-surface-container border border-outline-variant titanium-border flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between p-gutter-md rounded-lg bg-surface-container-high border border-outline-variant">
+                  <span class="font-title text-title-md text-on-surface">On-device payee comparison</span>
+                  <span class="font-mono-tech text-label-sm text-success">LOCAL ONLY</span>
+                </div>
+                <div class="flex items-center justify-between p-gutter-md rounded-lg bg-surface-container-high border border-outline-variant">
+                  <span class="font-title text-title-md text-on-surface">Optional notification listener</span>
+                  <span class="font-mono-tech text-label-sm text-primary">USER TOGGLE</span>
+                </div>
+                <div class="flex items-center justify-between p-gutter-md rounded-lg bg-surface-container-high border border-outline-variant">
+                  <span class="font-title text-title-md text-on-surface">Signed threat-data updates</span>
+                  <span class="font-mono-tech text-label-sm text-on-surface-variant">OPTIONAL SYNC</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature E -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Feature E · Transparent decisions</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+                Every warning should have a reason.
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Risk categories are backed by visible evidence—and when SentinelPay lacks enough information to verify a payment, it tells you honestly rather than guessing.
+              </p>
+            </div>
+            <div class="lg:col-span-6">
+              <div class="p-gutter-lg sm:p-gutter-xl rounded-xl bg-surface-container border border-outline-variant titanium-border">
+                <div class="flex items-center justify-between mb-gutter-md">
+                  <span class="font-title text-title-lg text-on-surface">Evidence breakdown</span>
+                  <span class="font-mono-tech text-label-sm text-primary">TRANSPARENT</span>
+                </div>
+                <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-error text-title-md" aria-hidden="true">error_outline</span> 1. Payee IBAN changed from historical record</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-warning text-title-md" aria-hidden="true">schedule</span> 2. Unusual same-day settlement pressure</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">verified</span> 3. Action: Confirm via known phone directory</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. INTERACTIVE PRODUCT DEMONSTRATION -->
+      <section id="interactive-demo" class="py-section-lg bg-surface-container-low border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-section-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Interactive product preview — simulated data</span>
+              <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface mt-gutter-xs">
+                Inspect how SentinelPay evaluates a request.
+              </h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-md">
+              All scenarios below use synthetic sample data. This web preview does not scan your phone or connect to any banking system.
+            </p>
+          </div>
+
+          <!-- Interactive Demo (React + Framer Motion + Lucide) -->
+          <div id="interactive-demo-react-root" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div class="p-gutter-xl rounded-xl bg-surface-container border border-outline-variant text-on-surface-variant font-body text-body-md">
+              Loading interactive product preview...
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SECURITY ARCHITECTURE VISUALIZATION (5 LAYERS) -->
+      <section id="architecture" class="py-section-lg bg-surface border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl">
+          <div class="max-w-2xl mb-section-sm">
+            <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Security Architecture</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface mt-gutter-sm text-balance">
+              Built around your Android device, not a remote cloud.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+              <!-- Layer 1 -->
+              <div class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono-tech text-label-sm text-primary px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant">L1</span>
+                  <div>
+                    <h3 class="font-title text-title-md text-on-surface">Android device</h3>
+                    <p class="font-body text-body-md text-on-surface-variant">Primary encrypted execution environment</p>
+                  </div>
+                </div>
+                <span class="font-mono-tech text-label-sm text-success">LOCAL</span>
+              </div>
+              <!-- Layer 2 -->
+              <div class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono-tech text-label-sm text-primary px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant">L2</span>
+                  <div>
+                    <h3 class="font-title text-title-md text-on-surface">Local payment and message analysis</h3>
+                    <p class="font-body text-body-md text-on-surface-variant">Parses invoice fields, payee IBANs, and message cues on-device</p>
+                  </div>
+                </div>
+                <span class="font-mono-tech text-label-sm text-success">LOCAL</span>
+              </div>
+              <!-- Layer 3 -->
+              <div class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono-tech text-label-sm text-primary px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant">L3</span>
+                  <div>
+                    <h3 class="font-title text-title-md text-on-surface">Evidence-based risk engine</h3>
+                    <p class="font-body text-body-md text-on-surface-variant">Evaluates local rules and compares against trusted payee history</p>
+                  </div>
+                </div>
+                <span class="font-mono-tech text-label-sm text-success">LOCAL</span>
+              </div>
+              <!-- Layer 4 -->
+              <div class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono-tech text-label-sm text-primary px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant">L4</span>
+                  <div>
+                    <h3 class="font-title text-title-md text-on-surface">Local warning and response guidance</h3>
+                    <p class="font-body text-body-md text-on-surface-variant">Displays plain-language evidence and independent verification steps</p>
+                  </div>
+                </div>
+                <span class="font-mono-tech text-label-sm text-success">LOCAL</span>
+              </div>
+              <!-- Layer 5 (Optional Remote) -->
+              <div class="p-gutter-lg rounded-lg bg-surface-container-low border border-dashed border-outline flex items-center justify-between gap-gutter-md mt-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono-tech text-label-sm text-secondary px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant">L5</span>
+                  <div>
+                    <h3 class="font-title text-title-md text-on-surface">Optional signed threat-data updates</h3>
+                    <p class="font-body text-body-md text-on-surface-variant">Periodic rule &amp; indicator bundles fetched only when you allow connectivity</p>
+                  </div>
+                </div>
+                <span class="font-mono-tech text-label-sm text-secondary">OPTIONAL</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 p-gutter-xl rounded-xl bg-surface-container border border-outline-variant titanium-border flex flex-col gap-gutter-md">
+              <span class="material-symbols-outlined text-display-md text-primary" aria-hidden="true">layers</span>
+              <h3 class="font-headline text-headline-md text-on-surface">Clear separation of duties</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Layers 1 through 4 run entirely inside your Android sandbox. Your trusted payee list, case history, and message checks never need to be streamed to a remote server for inspection.
+              </p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Layer 5 is strictly one-way and optional: signed threat-data updates keep local indicators current without uploading your personal financial records.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. TRUST AND LIMITATIONS SECTION -->
+      <section id="trust-limitations" class="py-section-lg bg-surface-container-low border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl">
+          <div class="max-w-2xl mb-section-sm">
+            <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Honest Boundaries</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface mt-gutter-sm text-balance">
+              What SentinelPay helps with—and what it doesn&#39;t claim to do.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+            <div class="p-gutter-xl rounded-xl bg-surface-container border border-outline-variant">
+              <div class="flex items-center gap-gutter-sm mb-gutter-lg">
+                <span class="material-symbols-outlined text-success text-headline-md" aria-hidden="true">check_circle</span>
+                <h3 class="font-headline text-headline-md text-on-surface">What it helps with</h3>
+              </div>
+              <ul class="flex flex-col gap-gutter-md font-body text-body-lg text-on-surface-variant">
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-success mt-1 shrink-0" aria-hidden="true">done</span> Identifying suspicious payment requests</li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-success mt-1 shrink-0" aria-hidden="true">done</span> Detecting changes to trusted payment details</li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-success mt-1 shrink-0" aria-hidden="true">done</span> Explaining available risk indicators</li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-success mt-1 shrink-0" aria-hidden="true">done</span> Supporting offline checks using available data</li>
+              </ul>
+            </div>
+
+            <div class="p-gutter-xl rounded-xl bg-surface-container border border-outline-variant">
+              <div class="flex items-center gap-gutter-sm mb-gutter-lg">
+                <span class="material-symbols-outlined text-warning text-headline-md" aria-hidden="true">info</span>
+                <h3 class="font-headline text-headline-md text-on-surface">What requires additional support</h3>
+              </div>
+              <ul class="flex flex-col gap-gutter-md font-body text-body-lg text-on-surface-variant">
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-warning mt-1 shrink-0" aria-hidden="true">remove</span> Authoritative bank-account ownership verification</li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-warning mt-1 shrink-0" aria-hidden="true">remove</span> Live reputation information when offline</li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-warning mt-1 shrink-0" aria-hidden="true">remove</span> Enforcing payment rejection or holds inside banking systems</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ SECTION -->
+      <section id="faq" class="py-section-lg bg-surface border-t border-outline-variant">
+        <div class="max-w-4xl mx-auto px-gutter-md lg:px-gutter-xl">
+          <div class="mb-section-sm">
+            <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Frequently Asked Questions</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface mt-gutter-sm">
+              Clear answers before you install.
+            </h2>
+          </div>
+
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-sm">
+            <details class="group rounded-lg bg-surface-container border border-outline-variant p-gutter-lg" open>
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">What is SentinelPay?</span>
+                <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-md">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">SentinelPay is an offline-first native Android financial security app that helps you spot suspicious payment requests, detect changes to trusted payee details, and review clear evidence before you send money.</p>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline-variant p-gutter-lg">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Does it work without the internet?</span>
+                <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-md">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Yes for core checks. Local risk rules, trusted payee comparisons, and cached threat indicators run on your device offline. Fresh threat intelligence updates and external link checks require an internet connection.</p>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline-variant p-gutter-lg">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Can it automatically stop every bank fraud?</span>
+                <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-md">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">No. SentinelPay provides evidence-based warnings and verification guidance—it does not intercept, freeze, or block transactions inside your banking app, and no tool can guarantee 100% fraud prevention.</p>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline-variant p-gutter-lg">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Does it need access to my SMS or notifications?</span>
+                <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-md">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Only if you choose to enable automatic message checks. You can use the manual Payment Checker by pasting or sharing text and invoices without granting SMS or notification permissions.</p>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline-variant p-gutter-lg">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Does it store my financial information?</span>
+                <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-md">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Trusted payees and case history are stored locally in encrypted Android storage on your device so comparisons work offline. You can export or clear local records at any time.</p>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline-variant p-gutter-lg">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Is it compatible with every Android phone?</span>
+                <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-md">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">SentinelPay targets modern Android devices running Android 10 (API 29) or higher. Older OS versions may not support the required hardware-backed local keystore.</p>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline-variant p-gutter-lg">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">How do I install it?</span>
+                <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-md">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">SentinelPay is currently in pre-release. Once the official Google Play listing or signed APK checksum is published, the Download button on this page will link directly to the verified release.</p>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline-variant p-gutter-lg">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">How can I report a suspicious payment?</span>
+                <span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-md">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">If you encounter an active scam or payment fraud, report it directly to your bank&#39;s fraud team and local financial authorities first. Inside SentinelPay, you can also flag indicators locally to warn yourself on future checks.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FINAL CTA SECTION -->
+      <section id="final-cta" class="py-section-lg bg-surface-container-low border-t border-outline-variant hero-atmosphere">
+        <div class="max-w-5xl mx-auto px-gutter-md lg:px-gutter-xl text-center flex flex-col items-center gap-gutter-lg">
+          <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-surface-container border border-primary/40 titanium-border">
+            <span class="material-symbols-outlined text-display-md text-primary" aria-hidden="true">shield</span>
+          </div>
+
+          <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface text-balance max-w-3xl">
+            Make your next financial decision with greater confidence.
+          </h2>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty">
+            Install SentinelPay and bring evidence-based financial risk checks to your Android phone.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-gutter-md w-full sm:w-auto">
+            <button type="button" onclick="openReleaseModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-semibold hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">android</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Download SentinelPay</span>
+            </button>
+            <a href="#storytelling" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore how it works</span>
+            </a>
+          </div>
+
+          <p data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-on-surface-variant">
+            Early Access · Official Android APK &amp; Google Play release pending verification
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface border-t border-outline-variant py-section-sm">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md tracking-widest text-on-surface font-semibold">SENTINELPAY</span>
+          <span class="font-mono-tech text-label-sm text-on-surface-variant">Android 10+ · Pre-release build · Privacy-first</span>
+        </div>
+        <nav aria-label="Footer navigation" class="flex flex-wrap gap-gutter-lg font-label text-label-lg text-on-surface-variant">
+          <a href="#storytelling" class="hover:text-on-surface transition-colors">Product</a>
+          <a href="#privacy-section" class="hover:text-on-surface transition-colors">Privacy policy</a>
+          <a href="#architecture" class="hover:text-on-surface transition-colors">Security disclosures</a>
+          <a href="#faq" class="hover:text-on-surface transition-colors">Android compatibility</a>
+          <a href="#final-cta" class="hover:text-on-surface transition-colors">Terms</a>
+          <a href="#final-cta" class="hover:text-on-surface transition-colors">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- RELEASE STATUS / DOWNLOAD MODAL (Honest Early-Access State) -->
+    <div id="release-modal" hidden role="dialog" aria-modal="true" aria-labelledby="release-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-surface/80 backdrop-blur-md">
+      <div class="w-full max-w-md rounded-xl bg-surface-container-high border border-outline-variant p-gutter-xl titanium-border">
+        <div class="flex items-center justify-between mb-gutter-md">
+          <span class="font-mono-tech text-label-sm text-primary uppercase">Early Access · Android</span>
+          <button type="button" aria-label="Close release dialog" onclick="closeReleaseModal()" class="w-8 h-8 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface hover:border-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <h3 id="release-modal-title" class="font-headline text-headline-md text-on-surface mb-gutter-sm">Android release coming soon</h3>
+        <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+          SentinelPay for Android is completing final pre-release verification. Official Google Play and signed APK links will appear here once published.
+        </p>
+        <div class="p-gutter-md rounded-lg bg-surface-container border border-outline-variant mb-gutter-lg">
+          <p class="font-mono-tech text-label-sm text-on-surface-variant">Target: Android 10+ (API 29+)</p>
+          <p class="font-mono-tech text-label-sm text-on-surface-variant mt-gutter-xs">Release channel: Google Play &amp; Signed APK</p>
+        </div>
+        <button type="button" onclick="closeReleaseModal()" class="w-full py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg font-semibold hover:opacity-90">
+          Got it
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // 1. Sticky Nav Scroll State
+    const navEl = document.getElementById('global-nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 24) {
+        navEl.classList.add('nav-scrolled');
+      } else {
+        navEl.classList.remove('nav-scrolled');
+      }
+    }, { passive: true });
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function openReleaseModal() {
+      document.getElementById('release-modal').removeAttribute('hidden');
+    }
+    function closeReleaseModal() {
+      document.getElementById('release-modal').setAttribute('hidden', '');
+    }
+
+    // 2. Lucide Icon Helper (for both DOM & React)
+    const materialToLucide = {
+      android: 'smartphone',
+      menu: 'menu',
+      close: 'x',
+      arrow_downward: 'arrow-down',
+      warning: 'alert-triangle',
+      fact_check: 'file-check-2',
+      memory: 'cpu',
+      shield_lock: 'shield-check',
+      tune: 'sliders-horizontal',
+      system_update: 'download',
+      cloud_off: 'wifi-off',
+      smartphone: 'smartphone',
+      error_outline: 'alert-circle',
+      schedule: 'clock',
+      verified: 'badge-check',
+      layers: 'layers',
+      check_circle: 'check-circle-2',
+      done: 'check',
+      info: 'info',
+      remove: 'minus',
+      expand_more: 'chevron-down',
+      shield: 'shield'
+    };
+
+    function upgradeIconsToLucide() {
+      if (!window.lucide || !window.lucide.createIcons) return;
+      document.querySelectorAll('.material-symbols-outlined').forEach(el => {
+        const key = (el.textContent || '').trim();
+        const lucideName = materialToLucide[key] || 'shield';
+        const i = document.createElement('i');
+        i.setAttribute('data-lucide', lucideName);
+        i.setAttribute('aria-hidden', 'true');
+        const cls = Array.from(el.classList).filter(c => c !== 'material-symbols-outlined').join(' ');
+        i.className = 'inline-block w-4 h-4 shrink-0 ' + cls;
+        el.replaceWith(i);
+      });
+      window.lucide.createIcons();
+    }
+    upgradeIconsToLucide();
+
+    // 3. React + Framer Motion + Lucide Interactive Product Demo
+    function mountReactInteractiveDemo() {
+      const rootEl = document.getElementById('interactive-demo-react-root');
+      if (!rootEl || !window.React || !window.ReactDOM) return;
+
+      const e = React.createElement;
+      const { useState } = React;
+      const MotionLib = window.Motion || {};
+      const motion = MotionLib.motion || { div: 'div', button: 'button' };
+      const AnimatePresence = MotionLib.AnimatePresence || function ({ children }) { return children; };
+
+      function LucideSvg({ name, className }) {
+        const iconRef = React.useRef(null);
+        React.useEffect(() => {
+          if (iconRef.current && window.lucide && window.lucide.createIcons) {
+            iconRef.current.innerHTML = `<i data-lucide="${name}" class="${className || 'w-4 h-4'}" aria-hidden="true"></i>`;
+            window.lucide.createIcons({ root: iconRef.current });
+          }
+        }, [name, className]);
+        return e('span', { ref: iconRef, className: 'inline-flex items-center justify-center shrink-0', 'aria-hidden': 'true' });
+      }
+
+      const scenarios = [
+        {
+          id: 'suspicious',
+          tabLabel: '1. Suspicious payment request',
+          badge: 'HIGH RISK',
+          badgeClass: 'bg-error-container text-on-error-container border-error',
+          icon: 'alert-triangle',
+          title: 'Urgent: Delivery Fee Required',
+          body: '"Your package is held at customs. Pay $42.50 within 2 hours via quick-pay-portal[.]example to avoid return."',
+          category: 'Urgency & Unverified Link',
+          evidence: [
+            { label: 'Artificial urgency', detail: '2-hour payment deadline' },
+            { label: 'Unknown destination', detail: 'Unverified third-party domain' },
+            { label: 'No trusted record', detail: 'Sender not in local payees' },
+            { label: 'Impersonation cue', detail: 'Generic parcel notice phrasing' }
+          ],
+          explanation: 'This message combines artificial time pressure with an unrecognized payment link. No matching carrier record exists in your local trusted payees.',
+          action: 'Do not open the link. Check tracking directly inside the carrier\'s official app.'
+        },
+        {
+          id: 'supplier',
+          tabLabel: '2. Changed supplier payment details',
+          badge: 'HIGH RISK',
+          badgeClass: 'bg-error-container text-on-error-container border-error',
+          icon: 'file-warning',
+          title: 'Invoice #INV-2026-049 · Apex Studio Supply',
+          body: 'Request to settle $1,840.00 to updated beneficiary IBAN ending in 8841 (previously 3910).',
+          category: 'Changed Beneficiary Details',
+          evidence: [
+            { label: 'IBAN mismatch', detail: 'Differs from verified local record' },
+            { label: 'Known supplier name', detail: 'Matches "Apex Studio Supply"' },
+            { label: 'Unverified change', detail: 'No prior confirmation logged' },
+            { label: 'Offline check', detail: 'Matched against local payee cache' }
+          ],
+          explanation: 'The supplier name matches a trusted payee on your device, but the bank account number has changed. Business email compromise often targets invoice payment fields.',
+          action: 'Verify the new IBAN by calling your contact at a previously trusted phone number.'
+        },
+        {
+          id: 'insufficient',
+          tabLabel: '3. Insufficient information to verify',
+          badge: 'INSUFFICIENT DATA',
+          badgeClass: 'bg-warning-container text-on-warning-container border-warning',
+          icon: 'help-circle',
+          title: 'Shared dinner split — Alex M.',
+          body: 'Payment request for $28.00 via local transfer reference #DINNER-26.',
+          category: 'Insufficient Information to Verify',
+          evidence: [
+            { label: 'No payee history', detail: 'First-time recipient on device' },
+            { label: 'No threat indicators', detail: 'No urgency or suspicious links' },
+            { label: 'Offline limitation', detail: 'Cannot confirm bank ownership' },
+            { label: 'Low signal', detail: 'Manual confirmation needed' }
+          ],
+          explanation: 'SentinelPay found no scam indicators, but cannot verify who owns a first-time account—especially offline. Uncertainty is shown explicitly rather than marking it safe.',
+          action: 'Confirm the account details directly with Alex in person or via a known chat.'
+        }
+      ];
+
+      function InteractiveDemoApp() {
+        const [activeIdx, setActiveIdx] = useState(0);
+        const s = scenarios[activeIdx];
+
+        return e('div', null,
+          e('div', {
+            role: 'tablist',
+            'aria-label': 'Simulated risk scenarios',
+            className: 'inline-flex flex-wrap gap-gutter-xs p-gutter-xs rounded-lg bg-surface-container border border-outline-variant mb-gutter-xl'
+          },
+            scenarios.map((item, idx) => {
+              const isActive = idx === activeIdx;
+              return e('button', {
+                key: item.id,
+                role: 'tab',
+                type: 'button',
+                id: 'demo-tab-' + idx,
+                'aria-selected': isActive ? 'true' : 'false',
+                tabIndex: isActive ? 0 : -1,
+                onClick: () => setActiveIdx(idx),
+                className: 'relative px-gutter-md py-gutter-sm rounded-md transition-colors duration-state-change ' +
+                  (isActive ? 'bg-surface-container-highest text-primary border border-outline-variant' : 'text-on-surface-variant hover:text-on-surface')
+              },
+                e('span', { 'data-design-text-token': 'label-lg', className: 'font-label text-label-lg relative z-10' }, item.tabLabel)
+              );
+            })
+          ),
+          e(AnimatePresence, { mode: 'wait' },
+            e(motion.div, {
+              key: s.id,
+              initial: { opacity: 0, y: 10 },
+              animate: { opacity: 1, y: 0 },
+              exit: { opacity: 0, y: -8 },
+              transition: { duration: 0.24, ease: [0.2, 0, 0, 1] },
+              className: 'grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch'
+            },
+              // Simulated Android Screen
+              e('div', { className: 'lg:col-span-5 rounded-xl bg-surface-container border border-outline-variant p-gutter-lg titanium-border flex flex-col justify-between' },
+                e('div', null,
+                  e('div', { className: 'flex items-center justify-between pb-gutter-md border-b border-outline-variant mb-gutter-md' },
+                    e('span', { className: 'font-mono-tech text-label-sm text-on-surface-variant' }, 'ANDROID PREVIEW · OFFLINE CHECK'),
+                    e('span', { className: 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border font-mono-tech text-label-sm uppercase ' + s.badgeClass },
+                      e(LucideSvg, { name: s.icon, className: 'w-3.5 h-3.5' }),
+                      s.badge
+                    )
+                  ),
+                  e('p', { className: 'font-mono-tech text-label-sm text-on-surface-variant uppercase mb-gutter-xs' }, 'Input Message / Invoice'),
+                  e('div', { className: 'p-gutter-md rounded-lg bg-surface-container-high border border-outline-variant mb-gutter-lg' },
+                    e('p', { className: 'font-title text-title-md text-on-surface mb-gutter-xs' }, s.title),
+                    e('p', { className: 'font-body text-body-md text-on-surface-variant' }, s.body)
+                  )
+                ),
+                e('div', { className: 'p-gutter-md rounded-lg bg-surface-container-highest border border-outline-variant' },
+                  e('span', { className: 'font-mono-tech text-label-sm text-primary uppercase' }, 'Risk Category'),
+                  e('p', { className: 'font-title text-title-lg text-on-surface mt-gutter-xs' }, s.category)
+                )
+              ),
+              // Evidence & Recommended Action
+              e('div', { className: 'lg:col-span-7 rounded-xl bg-surface-container border border-outline-variant p-gutter-lg sm:p-gutter-xl titanium-border flex flex-col justify-between gap-gutter-lg' },
+                e('div', null,
+                  e('h3', { className: 'font-headline text-headline-md text-on-surface mb-gutter-md' }, 'Detected evidence'),
+                  e('div', { className: 'grid grid-cols-1 sm:grid-cols-2 gap-gutter-md mb-gutter-lg' },
+                    s.evidence.map((ev, i) =>
+                      e(motion.div, {
+                        key: ev.label,
+                        initial: { opacity: 0, y: 6 },
+                        animate: { opacity: 1, y: 0 },
+                        transition: { duration: 0.2, delay: i * 0.05 },
+                        className: 'p-gutter-md rounded-lg bg-surface-container-high border border-outline-variant'
+                      },
+                        e('span', { className: 'font-mono-tech text-label-sm text-primary' }, ev.label),
+                        e('p', { className: 'font-body text-body-md text-on-surface-variant mt-gutter-xs' }, ev.detail)
+                      )
+                    )
+                  ),
+                  e('h4', { className: 'font-title text-title-md text-on-surface mb-gutter-xs' }, 'Plain-language explanation'),
+                  e('p', { className: 'font-body text-body-md text-on-surface-variant text-pretty' }, s.explanation)
+                ),
+                e('div', { className: 'p-gutter-lg rounded-lg bg-primary-container/30 border border-primary/40 flex items-start gap-gutter-md' },
+                  e(LucideSvg, { name: 'shield-check', className: 'w-5 h-5 text-primary mt-0.5' }),
+                  e('div', null,
+                    e('span', { className: 'font-mono-tech text-label-sm text-primary uppercase' }, 'Recommended Next Action'),
+                    e('p', { className: 'font-title text-title-md text-on-surface mt-gutter-xs text-balance' }, s.action)
+                  )
+                )
+              )
+            )
+          )
+        );
+      }
+
+      ReactDOM.createRoot(rootEl).render(e(InteractiveDemoApp));
+    }
+    mountReactInteractiveDemo();
+
+    // 4. Scroll-Driven Storytelling State + GSAP ScrollTrigger
+    const storyMeta = [
+      { badge: 'SCENE 01 / 06 · THE THREAT', conn: 'LOCAL ENGINE READY', tag: 'INCOMING REQUEST · SYNTHETIC', score: '3 INDICATORS', title: 'Urgent invoice update — Northwind Logistics', desc: 'Beneficiary account ending in 8841 does not match your saved supplier profile.' },
+      { badge: 'SCENE 02 / 06 · THE ANALYSIS', conn: 'LOCAL ANALYSIS', tag: 'EVIDENCE SPLIT', score: '4 SIGNALS', title: 'Unverified beneficiary & urgency cues isolated', desc: 'Message separated into structured local evidence cards without cloud dependency.' },
+      { badge: 'SCENE 03 / 06 · THE DECISION', conn: 'LOCAL COMPARISON', tag: 'HIGH-RISK WARNING', score: 'IBAN MISMATCH', title: 'Spot the details that matter', desc: 'Changed field highlighted. Independent phone verification recommended.' },
+      { badge: 'SCENE 04 / 06 · OFFLINE-FIRST', conn: 'OFFLINE MODE', tag: 'ON-DEVICE CACHE', score: 'NO SIGNAL NEEDED', title: 'Local rules & trusted payees active', desc: 'Core checks continue using encrypted local records and cached threat indicators.' },
+      { badge: 'SCENE 05 / 06 · PRIVACY', conn: 'LOCAL BOUNDARY', tag: 'DATA MINIMIZATION', score: 'ON-DEVICE ONLY', title: 'Sensitive records stay on your phone', desc: 'Optional signed threat-data updates remain separated from personal payment checks.' },
+      { badge: 'SCENE 06 / 06 · PRODUCT REVEAL', conn: 'SENTINELPAY READY', tag: 'FULL INTERFACE', score: 'ANDROID 10+', title: 'Everyday financial security companion', desc: 'Payment checker, trusted payees, risk findings, and case history in one place.' }
+    ];
+
+    let activeStoryIndex = 0;
+    function updateStoryScene(idx) {
+      if (idx === activeStoryIndex) return;
+      activeStoryIndex = idx;
+      const m = storyMeta[idx];
+      document.getElementById('story-scene-badge').textContent = m.badge;
+      document.getElementById('story-connectivity-text').textContent = m.conn;
+      document.getElementById('story-card-tag').textContent = m.tag;
+      document.getElementById('story-card-score').textContent = m.score;
+      document.getElementById('story-card-title').textContent = m.title;
+      document.getElementById('story-card-desc').textContent = m.desc;
+
+      document.querySelectorAll('[data-progress-bar]').forEach((bar, i) => {
+        if (i <= idx) {
+          bar.classList.add('bg-primary');
+          bar.classList.remove('bg-outline-variant');
+        } else {
+          bar.classList.remove('bg-primary');
+          bar.classList.add('bg-outline-variant');
+        }
+      });
+
+      document.querySelectorAll('.story-chapter').forEach((ch, i) => {
+        if (i === idx) {
+          ch.classList.add('border-primary/40');
+          ch.classList.remove('border-outline-variant');
+        } else {
+          ch.classList.remove('border-primary/40');
+          ch.classList.add('border-outline-variant');
+        }
+      });
+    }
+
+    function initGSAPMotion() {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const chapters = document.querySelectorAll('.story-chapter');
+
+      if (window.gsap && window.ScrollTrigger && !reducedMotion) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero entrance stagger
+        gsap.from('#hero h1, #hero p, #hero button, #hero a', {
+          opacity: 0,
+          y: 18,
+          duration: 0.7,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        });
+
+        // GSAP ScrollTrigger for 6-scene storytelling
+        chapters.forEach((ch, idx) => {
+          ScrollTrigger.create({
+            trigger: ch,
+            start: 'top 55%',
+            end: 'bottom 45%',
+            onEnter: () => updateStoryScene(idx),
+            onEnterBack: () => updateStoryScene(idx)
+          });
+        });
+
+        // Subtle GSAP scroll reveal for feature & architecture cards
+        gsap.utils.toArray('#features > div > div, #architecture .space-y-2, #trust-limitations .grid > div').forEach((el) => {
+          gsap.from(el, {
+            opacity: 0,
+            y: 20,
+            duration: 0.6,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              once: true
+            }
+          });
+        });
+      } else if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const idx = parseInt(entry.target.getAttribute('data-story-scene'), 10);
+              updateStoryScene(idx);
+            }
+          });
+        }, { rootMargin: '-35% 0px -45% 0px' });
+        chapters.forEach(ch => obs.observe(ch));
+      }
+    }
+    initGSAPMotion();
+
+    // 4. Three.js 3D Shield & Smartphone Scenes (with graceful static fallback)
+    function init3DScenes() {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const heroCanvas = document.getElementById('hero-webgl-canvas');
+      const fallback = document.getElementById('hero-static-fallback');
+
+      if (!window.THREE || !heroCanvas) {
+        if (fallback) fallback.removeAttribute('hidden');
+        return;
+      }
+
+      try {
+        const renderer = new THREE.WebGLRenderer({ canvas: heroCanvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+        camera.position.set(0, 0.1, 6.2);
+
+        // Lighting: volumetric cyan rim + cool titanium key
+        const ambient = new THREE.AmbientLight(0x9ba6b8, 0.7);
+        scene.add(ambient);
+        const keyLight = new THREE.DirectionalLight(0xf5f7fb, 2.2);
+        keyLight.position.set(4, 5, 5);
+        scene.add(keyLight);
+        const cyanRim = new THREE.PointLight(0x61e6ff, 3.2, 12);
+        cyanRim.position.set(-2.5, 1.2, 2.5);
+        scene.add(cyanRim);
+        const blueFill = new THREE.PointLight(0x6b8cff, 1.8, 12);
+        blueFill.position.set(2.5, -2.0, 1.5);
+        scene.add(blueFill);
+
+        // Group for Hero 3D Composition
+        const heroGroup = new THREE.Group();
+        scene.add(heroGroup);
+
+        // Shield Shape (Precision-machined Titanium Frame)
+        const shieldShape = new THREE.Shape();
+        shieldShape.moveTo(0, 1.35);
+        shieldShape.lineTo(1.05, 0.92);
+        shieldShape.lineTo(1.05, -0.05);
+        shieldShape.quadraticCurveTo(1.0, -0.95, 0, -1.45);
+        shieldShape.quadraticCurveTo(-1.0, -0.95, -1.05, -0.05);
+        shieldShape.lineTo(-1.05, 0.92);
+        shieldShape.closePath();
+
+        const holePath = new THREE.Path();
+        holePath.moveTo(0, 1.08);
+        holePath.lineTo(0.82, 0.74);
+        holePath.lineTo(0.82, -0.05);
+        holePath.quadraticCurveTo(0.78, -0.76, 0, -1.16);
+        holePath.quadraticCurveTo(-0.78, -0.76, -0.82, -0.05);
+        holePath.lineTo(-0.82, 0.74);
+        holePath.closePath();
+        shieldShape.holes.push(holePath);
+
+        const frameGeo = new THREE.ExtrudeGeometry(shieldShape, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 3 });
+        frameGeo.center();
+        const titaniumMat = new THREE.MeshStandardMaterial({ color: 0x3c494c, metalness: 0.88, roughness: 0.25 });
+        const shieldFrame = new THREE.Mesh(frameGeo, titaniumMat);
+        shieldFrame.position.set(-0.35, 0, 0.45);
+        heroGroup.add(shieldFrame);
+
+        // Translucent Dark Glass Center
+        const glassShape = new THREE.Shape();
+        glassShape.moveTo(0, 1.06);
+        glassShape.lineTo(0.8, 0.72);
+        glassShape.lineTo(0.8, -0.05);
+        glassShape.quadraticCurveTo(0.76, -0.74, 0, -1.14);
+        glassShape.quadraticCurveTo(-0.76, -0.74, -0.8, -0.05);
+        glassShape.lineTo(-0.8, 0.72);
+        glassShape.closePath();
+        const glassGeo = new THREE.ExtrudeGeometry(glassShape, { depth: 0.04, bevelEnabled: false });
+        glassGeo.center();
+        const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x0d1119, metalness: 0.1, roughness: 0.12, transparent: true, opacity: 0.82 });
+        const shieldGlass = new THREE.Mesh(glassGeo, glassMat);
+        shieldGlass.position.set(-0.35, 0, 0.45);
+        heroGroup.add(shieldGlass);
+
+        // Cyan Energy Core
+        const coreGeo = new THREE.OctahedronGeometry(0.22, 1);
+        const coreMat = new THREE.MeshBasicMaterial({ color: 0x61e6ff, wireframe: true });
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        coreMesh.position.set(-0.35, 0.05, 0.56);
+        heroGroup.add(coreMesh);
+
+        // Sculptural 3D Smartphone behind shield
+        const phoneGroup = new THREE.Group();
+        const phoneBody = new THREE.Mesh(new THREE.BoxGeometry(1.35, 2.65, 0.12), titaniumMat);
+        const phoneScreenMat = new THREE.MeshStandardMaterial({ color: 0x131a25, emissive: 0x0a1c28, roughness: 0.2, metalness: 0.3 });
+        const phoneScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.45), phoneScreenMat);
+        phoneScreen.position.z = 0.065;
+        phoneGroup.add(phoneBody, phoneScreen);
+        phoneGroup.position.set(0.85, -0.05, -0.55);
+        phoneGroup.rotation.y = -0.35;
+        heroGroup.add(phoneGroup);
+
+        // Orbiting geometric financial signal nodes
+        const orbitNodes = [];
+        const nodeGeo = new THREE.OctahedronGeometry(0.08, 0);
+        const nodeMat = new THREE.MeshStandardMaterial({ color: 0x61e6ff, emissive: 0x61e6ff, emissiveIntensity: 0.4 });
+        for (let i = 0; i < 4; i++) {
+          const m = new THREE.Mesh(nodeGeo, nodeMat);
+          heroGroup.add(m);
+          orbitNodes.push({ mesh: m, angle: (Math.PI / 2) * i, radius: 1.75 });
+        }
+
+        // Restrained background particles (reduced on mobile)
+        const isMobile = window.innerWidth < 768;
+        const pCount = isMobile ? 40 : 90;
+        const pGeo = new THREE.BufferGeometry();
+        const pPos = new Float32Array(pCount * 3);
+        for (let i = 0; i < pCount * 3; i++) {
+          pPos[i] = (Math.random() - 0.5) * 9;
+        }
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        const pMat = new THREE.PointsMaterial({ color: 0x61e6ff, size: 0.03, transparent: true, opacity: 0.45 });
+        const particles = new THREE.Points(pGeo, pMat);
+        scene.add(particles);
+
+        function resize() {
+          const rect = heroCanvas.parentElement.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            renderer.setSize(rect.width, rect.height, false);
+            camera.aspect = rect.width / rect.height;
+            camera.updateProjectionMatrix();
+          }
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        let targetX = 0, targetY = 0;
+        window.addEventListener('pointermove', (e) => {
+          if (reducedMotion) return;
+          targetX = ((e.clientX / window.innerWidth) - 0.5) * 0.28;
+          targetY = ((e.clientY / window.innerHeight) - 0.5) * 0.18;
+        }, { passive: true });
+
+        let clock = 0;
+        function animate() {
+          if (!reducedMotion) {
+            clock += 0.01;
+            heroGroup.rotation.y += (targetX - heroGroup.rotation.y) * 0.05;
+            heroGroup.rotation.x += (targetY - heroGroup.rotation.x) * 0.05;
+            shieldFrame.rotation.y = Math.sin(clock * 0.6) * 0.14;
+            shieldGlass.rotation.y = shieldFrame.rotation.y;
+            coreMesh.rotation.y += 0.012;
+            coreMesh.rotation.x += 0.006;
+            orbitNodes.forEach(n => {
+              n.angle += 0.007;
+              n.mesh.position.set(
+                -0.35 + Math.cos(n.angle) * n.radius,
+                Math.sin(n.angle * 1.4) * 0.55,
+                0.45 + Math.sin(n.angle) * 0.65
+              );
+            });
+            particles.rotation.y = clock * 0.03;
+          }
+          renderer.render(scene, camera);
+          if (!reducedMotion) requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Story Stage 3D Canvas (responds to activeStoryIndex)
+        const storyCanvas = document.getElementById('story-webgl-canvas');
+        if (storyCanvas) {
+          const sRenderer = new THREE.WebGLRenderer({ canvas: storyCanvas, alpha: true, antialias: true });
+          sRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          const sScene = new THREE.Scene();
+          const sCam = new THREE.PerspectiveCamera(40, 1.6, 0.1, 50);
+          sCam.position.set(0, 0, 4.8);
+          sScene.add(new THREE.AmbientLight(0x9ba6b8, 0.9));
+          const sLight = new THREE.PointLight(0x61e6ff, 3, 10);
+          sLight.position.set(2, 2, 3);
+          sScene.add(sLight);
+
+          const sShield = new THREE.Mesh(frameGeo, titaniumMat);
+          const sCore = new THREE.Mesh(coreGeo, coreMat);
+          const sGroup = new THREE.Group();
+          sGroup.add(sShield, sCore);
+          sScene.add(sGroup);
+
+          function resizeStory() {
+            const r = storyCanvas.getBoundingClientRect();
+            if (r.width > 0 && r.height > 0) {
+              sRenderer.setSize(r.width, r.height, false);
+              sCam.aspect = r.width / r.height;
+              sCam.updateProjectionMatrix();
+            }
+          }
+          resizeStory();
+          window.addEventListener('resize', resizeStory);
+
+          const sceneAngles = [0.2, 1.57, 0.0, -0.4, 0.35, 0.1];
+          function animateStory() {
+            const targetRot = sceneAngles[activeStoryIndex] || 0;
+            sGroup.rotation.y += (targetRot - sGroup.rotation.y) * 0.06;
+            sCore.rotation.y += 0.015;
+            sRenderer.render(sScene, sCam);
+            if (!reducedMotion) requestAnimationFrame(animateStory);
+          }
+          animateStory();
+        }
+      } catch (err) {
+        if (fallback) fallback.removeAttribute('hidden');
+      }
+    }
+    init3DScenes();
+  </script>
+
+
+</body></html>

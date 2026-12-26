@@ -1,0 +1,651 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SentinelPay — FAQ &amp; Trust Limitations View</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#61E6FF',
+        'on-primary': '#001F25',
+        'primary-container': '#00363E',
+        'on-primary-container': '#A3EEFF',
+        'secondary': '#6B8CFF',
+        'on-secondary': '#001550',
+        'secondary-container': '#00277F',
+        'on-secondary-container': '#DCE1FF',
+        'surface': '#07090D',
+        'surface-container-low': '#0A0D13',
+        'surface-container': '#0D1119',
+        'surface-container-high': '#131A25',
+        'surface-container-highest': '#1A2332',
+        'on-surface': '#F5F7FB',
+        'on-surface-variant': '#9BA6B8',
+        'outline': '#546164',
+        'outline-variant': '#263235',
+        'success': '#4CAF82',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#93F6C4',
+        'error': '#E05A5A',
+        'on-error': '#410006',
+        'error-container': '#68000F',
+        'on-error-container': '#FFDAD8',
+        'warning': '#D0A62C',
+        'on-warning': '#251A00',
+        'warning-container': '#3E2E00',
+        'on-warning-container': '#FFDF95',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '80px',
+        'section-lg': '120px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1.0px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '350ms',
+        'scroll-scrub': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'scroll-scrub': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'scroll-scrub': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      background-color: #07090D;
+      color: #F5F7FB;
+      font-family: "Inter", sans-serif;
+      overflow-x: hidden;
+    }
+    .font-mono-tech {
+      font-family: "Spline Sans Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .titanium-border {
+      border: 1px solid rgba(97, 230, 255, 0.14);
+      box-shadow: inset 0 1px 0 0 rgba(245, 247, 251, 0.06), 0 24px 60px -15px rgba(0, 0, 0, 0.85);
+    }
+    .hero-atmosphere {
+      background:
+        radial-gradient(55% 45% at 75% 20%, rgba(97, 230, 255, 0.08) 0%, rgba(107, 140, 255, 0.03) 45%, rgba(7, 9, 13, 0) 75%),
+        radial-gradient(45% 40% at 18% 15%, rgba(107, 140, 255, 0.06) 0%, rgba(7, 9, 13, 0) 70%);
+    }
+    .nav-scrolled {
+      background: rgba(7, 9, 13, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(38, 50, 53, 0.8);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col relative hero-atmosphere" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- GLOBAL STICKY NAVIGATION -->
+    <header id="global-nav" class="fixed top-0 inset-x-0 z-50 transition-colors duration-surface-enter">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../sentinelpay-landing/SentinelPayLanding.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 2.5L27 6.8V15.2C27 22.1 22.3 27.9 16 29.5C9.7 27.9 5 22.1 5 15.2V6.8L16 2.5Z" stroke="#61E6FF" stroke-width="1.6" fill="#0D1119"></path>
+            <path d="M16 6.2L23.5 9.2V15.1C23.5 20.1 20.3 24.4 16 25.8C11.7 24.4 8.5 20.1 8.5 15.1V9.2L16 6.2Z" stroke="#263235" stroke-width="1.2"></path>
+            <circle cx="16" cy="15.5" r="2.6" fill="#61E6FF"></circle>
+          </svg>
+          <span data-design-text-token="title-md" class="font-title text-title-md tracking-widest text-on-surface font-semibold">SENTINELPAY</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="#trust-boundaries" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Trust Scope</a>
+          <a href="#offline-matrix" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Offline Matrix</a>
+          <a href="#faq-explorer" class="font-label text-label-lg text-primary transition-colors duration-state-change">FAQ</a>
+          <a href="../product-simulator/ProductSimulator.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Simulator</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-gutter-sm shrink-0">
+          <a href="../sentinelpay-landing/SentinelPayLanding.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Back to Overview</span>
+          </a>
+          <button type="button" onclick="openReleaseModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:opacity-90 transition-opacity duration-state-change">
+            <i data-lucide="smartphone" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Download for Android</span>
+          </button>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface border border-outline-variant">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="mobile-menu" hidden class="lg:hidden bg-surface-container border-b border-outline-variant px-gutter-md py-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <a href="#trust-boundaries" onclick="toggleMobileMenu()" class="font-label text-label-lg text-on-surface py-gutter-xs">Trust Scope</a>
+          <a href="#offline-matrix" onclick="toggleMobileMenu()" class="font-label text-label-lg text-on-surface py-gutter-xs">Offline Matrix</a>
+          <a href="#faq-explorer" onclick="toggleMobileMenu()" class="font-label text-label-lg text-primary py-gutter-xs">FAQ</a>
+          <a href="../product-simulator/ProductSimulator.html" onclick="toggleMobileMenu()" class="font-label text-label-lg text-on-surface py-gutter-xs">Simulator</a>
+          <div class="pt-gutter-sm border-t border-outline-variant">
+            <button type="button" onclick="toggleMobileMenu(); openReleaseModal();" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg">
+              Download for Android
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 pt-28 pb-section-md">
+      <!-- HERO HEADER -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl mb-section-sm">
+        <div class="gsap-hero-stagger pb-gutter-xl border-b border-outline-variant max-w-3xl">
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant mb-gutter-md">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>
+            <span data-design-text-token="label-sm" class="font-mono-tech text-label-sm text-primary uppercase">Transparency &amp; Technical Boundaries</span>
+          </div>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-surface mb-gutter-md">
+            Clear answers and honest security boundaries.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+            Financial security tools earn trust by stating plainly what they can verify on-device, what depends on connectivity, and where independent human verification remains essential.
+          </p>
+        </div>
+      </section>
+
+      <!-- TRUST & LIMITATIONS MATRIX -->
+      <section id="trust-boundaries" class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl mb-section-md">
+        <div class="gsap-reveal grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+          <!-- Designed For -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl rounded-xl bg-surface-container border border-outline-variant titanium-border">
+            <div class="flex items-center gap-gutter-sm mb-gutter-lg">
+              <div class="w-10 h-10 rounded-md bg-success-container border border-success/40 flex items-center justify-center shrink-0">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-success" aria-hidden="true"></i>
+              </div>
+              <div>
+                <span class="font-mono-tech text-label-sm text-success uppercase">Core Capabilities</span>
+                <h2 class="font-headline text-headline-md text-on-surface">What SentinelPay is designed for</h2>
+              </div>
+            </div>
+            <ul class="space-y-gutter-md">
+              <li class="flex items-start gap-gutter-sm">
+                <i data-lucide="check" class="w-4 h-4 text-success mt-1 shrink-0" aria-hidden="true"></i>
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Identifying suspicious payment requests</p>
+                  <p class="font-body text-body-md text-on-surface-variant">Flags artificial urgency, impersonation phrasing, and unrecognized payment links before you tap.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <i data-lucide="check" class="w-4 h-4 text-success mt-1 shrink-0" aria-hidden="true"></i>
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Detecting changes to trusted payee details</p>
+                  <p class="font-body text-body-md text-on-surface-variant">Compares incoming IBANs, account suffixes, and sender domains against your encrypted local payee records.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <i data-lucide="check" class="w-4 h-4 text-success mt-1 shrink-0" aria-hidden="true"></i>
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Explaining evidence in plain language</p>
+                  <p class="font-body text-body-md text-on-surface-variant">Shows exactly which fields triggered a warning and recommends concrete independent verification steps.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <i data-lucide="check" class="w-4 h-4 text-success mt-1 shrink-0" aria-hidden="true"></i>
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Running core checks offline</p>
+                  <p class="font-body text-body-md text-on-surface-variant">Evaluates local rules, payee diffs, and cached threat indicators without requiring a live connection.</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Honest Limitations -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl rounded-xl bg-surface-container border border-outline-variant titanium-border">
+            <div class="flex items-center gap-gutter-sm mb-gutter-lg">
+              <div class="w-10 h-10 rounded-md bg-warning-container border border-warning/40 flex items-center justify-center shrink-0">
+                <i data-lucide="alert-circle" class="w-5 h-5 text-warning" aria-hidden="true"></i>
+              </div>
+              <div>
+                <span class="font-mono-tech text-label-sm text-warning uppercase">Explicit Boundaries</span>
+                <h2 class="font-headline text-headline-md text-on-surface">What requires additional support</h2>
+              </div>
+            </div>
+            <ul class="space-y-gutter-md">
+              <li class="flex items-start gap-gutter-sm">
+                <i data-lucide="minus" class="w-4 h-4 text-warning mt-1 shrink-0" aria-hidden="true"></i>
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Authoritative bank-account ownership checks</p>
+                  <p class="font-body text-body-md text-on-surface-variant">SentinelPay cannot query banking clearinghouses to confirm who owns a first-time account number.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <i data-lucide="minus" class="w-4 h-4 text-warning mt-1 shrink-0" aria-hidden="true"></i>
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Live reputation lookups while offline</p>
+                  <p class="font-body text-body-md text-on-surface-variant">Newly registered scam domains or fresh threat intelligence updates require an active internet connection.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <i data-lucide="minus" class="w-4 h-4 text-warning mt-1 shrink-0" aria-hidden="true"></i>
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Enforcing holds or blocking bank transfers</p>
+                  <p class="font-body text-body-md text-on-surface-variant">SentinelPay never intercepts or blocks transactions inside your banking app; you remain in full control.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <i data-lucide="minus" class="w-4 h-4 text-warning mt-1 shrink-0" aria-hidden="true"></i>
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Guaranteeing 100% fraud prevention</p>
+                  <p class="font-body text-body-md text-on-surface-variant">No security app can detect every social engineering tactic. When evidence is missing, SentinelPay states uncertainty clearly.</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE REACT + FRAMER MOTION OFFLINE MATRIX & FAQ EXPLORER -->
+      <section id="offline-matrix" class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl mb-section-md">
+        <div id="faq-trust-react-root"></div>
+      </section>
+
+      <!-- FINAL CTA STRIP -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl">
+        <div class="gsap-reveal rounded-xl bg-surface-container border border-outline-variant p-gutter-xl titanium-border flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
+          <div class="max-w-2xl">
+            <span class="font-mono-tech text-label-sm text-primary uppercase">See It In Action</span>
+            <h2 class="font-headline text-headline-md text-on-surface mt-gutter-xs mb-gutter-xs">Try the interactive scenario simulator</h2>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Test how SentinelPay evaluates changed supplier IBANs, urgency links, and insufficient-data cases in both online and offline modes.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <a href="../product-simulator/ProductSimulator.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary transition-colors font-label text-label-lg">
+              Open Scenario Simulator
+            </a>
+            <button type="button" onclick="openReleaseModal()" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">
+              <i data-lucide="smartphone" class="w-4 h-4" aria-hidden="true"></i>
+              Download for Android
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-outline-variant bg-surface-container-low py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 2.5L27 6.8V15.2C27 22.1 22.3 27.9 16 29.5C9.7 27.9 5 22.1 5 15.2V6.8L16 2.5Z" stroke="#61E6FF" stroke-width="1.6" fill="#0D1119"></path>
+            <circle cx="16" cy="15.5" r="2.6" fill="#61E6FF"></circle>
+          </svg>
+          <span class="font-title text-title-md tracking-widest text-on-surface font-semibold">SENTINELPAY</span>
+          <span class="font-mono-tech text-label-sm text-on-surface-variant ml-gutter-sm">Android 10+ · Pre-release · Privacy-first</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="../sentinelpay-landing/SentinelPayLanding.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Product Overview</a>
+          <a href="../product-simulator/ProductSimulator.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Scenario Simulator</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- EARLY ACCESS / RELEASE MODAL -->
+    <div id="release-modal" hidden role="dialog" aria-modal="true" aria-labelledby="release-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-surface/80 backdrop-blur-md">
+      <div class="w-full max-w-md rounded-xl bg-surface-container-high border border-outline-variant p-gutter-xl titanium-border relative">
+        <button type="button" onclick="closeReleaseModal()" aria-label="Close modal" class="absolute top-gutter-md right-gutter-md w-9 h-9 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono-tech text-label-sm uppercase mb-gutter-md">
+          Early Access · Android
+        </div>
+        <h2 id="release-modal-title" class="font-headline text-headline-md text-on-surface mb-gutter-sm">SentinelPay for Android is in pre-release</h2>
+        <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+          The official signed APK and Google Play listing are being finalized. We never publish unverified download mirrors.
+        </p>
+        <div class="p-gutter-md rounded-lg bg-surface-container border border-outline-variant mb-gutter-lg">
+          <p class="font-mono-tech text-label-sm text-on-surface-variant">Target requirement: Android 10 or newer</p>
+          <p class="font-mono-tech text-label-sm text-primary mt-gutter-xs">Release status: Coming soon</p>
+        </div>
+        <button type="button" onclick="closeReleaseModal()" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">
+          Got it
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const globalNav = document.getElementById('global-nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 24) {
+        globalNav.classList.add('nav-scrolled');
+      } else {
+        globalNav.classList.remove('nav-scrolled');
+      }
+    }, { passive: true });
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function openReleaseModal() {
+      document.getElementById('release-modal').removeAttribute('hidden');
+    }
+    function closeReleaseModal() {
+      document.getElementById('release-modal').setAttribute('hidden', '');
+    }
+
+    if (window.lucide && window.lucide.createIcons) {
+      window.lucide.createIcons();
+    }
+
+    // React + Framer Motion + Lucide: Offline Capability Matrix + Filterable FAQ
+    (function mountFaqAndTrust() {
+      const rootEl = document.getElementById('faq-trust-react-root');
+      if (!rootEl || !window.React || !window.ReactDOM) return;
+
+      const e = React.createElement;
+      const { useState, useEffect, useRef } = React;
+      const MotionLib = window.Motion || {};
+      const motion = MotionLib.motion || { div: 'div' };
+      const AnimatePresence = MotionLib.AnimatePresence || function ({ children }) { return children; };
+
+      function LucideSvg({ name, className }) {
+        const ref = useRef(null);
+        useEffect(() => {
+          if (ref.current && window.lucide && window.lucide.createIcons) {
+            ref.current.innerHTML = `<i data-lucide="${name}" class="${className || 'w-4 h-4'}" aria-hidden="true"></i>`;
+            window.lucide.createIcons({ root: ref.current });
+          }
+        }, [name, className]);
+        return e('span', { ref: ref, className: 'inline-flex items-center justify-center shrink-0', 'aria-hidden': 'true' });
+      }
+
+      const CAPABILITY_ROWS = [
+        { name: 'Local risk & urgency heuristics', offline: 'Available', online: 'Available', detail: 'Detects time-pressure phrasing and impersonation cues locally.' },
+        { name: 'Trusted payee & IBAN comparison', offline: 'Available', online: 'Available', detail: 'Compares incoming details against encrypted local payee records.' },
+        { name: 'Cached threat indicators', offline: 'Available', online: 'Available', detail: 'Checks against previously synced indicator snapshots.' },
+        { name: 'Fresh threat intelligence updates', offline: 'Deferred', online: 'Available', detail: 'Optional security feed updates sync only when connected.' },
+        { name: 'Live external link reputation', offline: 'Unavailable', online: 'Available', detail: 'Requires connectivity to check newly registered domains.' }
+      ];
+
+      const FAQS = [
+        {
+          id: 'what-is',
+          cat: 'Security Scope',
+          q: 'What is SentinelPay?',
+          a: 'SentinelPay is an offline-first native Android financial security app that helps you spot suspicious payment requests, detect changes to trusted payee details, and review clear evidence before you send money.'
+        },
+        {
+          id: 'offline-work',
+          cat: 'Offline & Privacy',
+          q: 'Does it work without the internet?',
+          a: 'Yes for core checks. Local risk rules, trusted payee comparisons, and cached threat indicators run on your device offline. Fresh threat intelligence updates and external link checks require an internet connection.'
+        },
+        {
+          id: 'stop-fraud',
+          cat: 'Security Scope',
+          q: 'Can it automatically stop every bank fraud?',
+          a: 'No. SentinelPay provides evidence-based warnings and verification guidance—it does not intercept, freeze, or block transactions inside your banking app, and no tool can guarantee 100% fraud prevention.'
+        },
+        {
+          id: 'permissions-sms',
+          cat: 'Permissions & Data',
+          q: 'Does it need access to my SMS or notifications?',
+          a: 'Only if you choose to enable automatic message checks. You can use the manual Payment Checker by pasting or sharing text and invoices without granting SMS or notification permissions.'
+        },
+        {
+          id: 'data-storage',
+          cat: 'Permissions & Data',
+          q: 'Does it store my financial information?',
+          a: 'Trusted payees and case history are stored locally in encrypted Android storage on your device so comparisons work offline. You can export or clear local records at any time.'
+        },
+        {
+          id: 'android-compat',
+          cat: 'Android & Release',
+          q: 'Is it compatible with every Android phone?',
+          a: 'SentinelPay targets modern Android devices running Android 10 (API 29) or higher. Older OS versions may not support the required hardware-backed local keystore.'
+        },
+        {
+          id: 'how-install',
+          cat: 'Android & Release',
+          q: 'How do I install it?',
+          a: 'SentinelPay is currently in pre-release. Once the official Google Play listing or signed APK checksum is published, the Download button on this site will link directly to the verified release.'
+        },
+        {
+          id: 'report-scam',
+          cat: 'Security Scope',
+          q: 'How can I report a suspicious payment?',
+          a: 'If you encounter an active scam or payment fraud, report it directly to your bank\'s fraud team and local financial authorities first. Inside SentinelPay, you can also flag indicators locally to warn yourself on future checks.'
+        }
+      ];
+
+      const CATEGORIES = ['All', 'Offline & Privacy', 'Security Scope', 'Permissions & Data', 'Android & Release'];
+
+      function FaqTrustApp() {
+        const [viewMode, setViewMode] = useState('offline'); // 'offline' | 'online'
+        const [activeCat, setActiveCat] = useState('All');
+        const [searchQuery, setSearchQuery] = useState('');
+        const [openId, setOpenId] = useState('what-is');
+
+        const filteredFaqs = FAQS.filter(item => {
+          const matchesCat = activeCat === 'All' || item.cat === activeCat;
+          const q = searchQuery.trim().toLowerCase();
+          const matchesQuery = !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q);
+          return matchesCat && matchesQuery;
+        });
+
+        return e('div', { className: 'space-y-section-md' },
+          // Offline vs Online Capability Matrix
+          e('div', { className: 'rounded-xl bg-surface-container border border-outline-variant p-gutter-lg sm:p-gutter-xl titanium-border' },
+            e('div', { className: 'flex flex-col md:flex-row md:items-center justify-between gap-gutter-md mb-gutter-lg pb-gutter-md border-b border-outline-variant' },
+              e('div', null,
+                e('span', { className: 'font-mono-tech text-label-sm text-primary uppercase' }, 'Connectivity Scope'),
+                e('h2', { className: 'font-headline text-headline-md text-on-surface mt-gutter-xs' }, 'What works offline vs. with connectivity')
+              ),
+              e('div', { className: 'inline-flex p-gutter-xs rounded-lg bg-surface-container-low border border-outline-variant shrink-0' },
+                ['offline', 'online'].map(mode => {
+                  const active = viewMode === mode;
+                  return e('button', {
+                    key: mode,
+                    type: 'button',
+                    onClick: () => setViewMode(mode),
+                    className: 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md font-mono-tech text-label-sm uppercase transition-colors ' +
+                      (active ? 'bg-surface-container-highest text-primary border border-outline-variant' : 'text-on-surface-variant hover:text-on-surface')
+                  },
+                    e(LucideSvg, { name: mode === 'offline' ? 'wifi-off' : 'wifi', className: 'w-3.5 h-3.5' }),
+                    mode === 'offline' ? 'Offline Mode' : 'Connected'
+                  );
+                })
+              )
+            ),
+            e('div', { className: 'space-y-gutter-sm' },
+              CAPABILITY_ROWS.map(row => {
+                const status = viewMode === 'offline' ? row.offline : row.online;
+                const badgeCls = status === 'Available'
+                  ? 'bg-success-container text-on-success-container border-success'
+                  : 'bg-warning-container text-on-warning-container border-warning';
+                return e('div', { key: row.name, className: 'p-gutter-md rounded-lg bg-surface-container-high border border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm' },
+                  e('div', null,
+                    e('p', { className: 'font-title text-title-md text-on-surface' }, row.name),
+                    e('p', { className: 'font-body text-body-md text-on-surface-variant' }, row.detail)
+                  ),
+                  e('span', { className: 'px-gutter-md py-gutter-xs rounded-full border font-mono-tech text-label-sm uppercase shrink-0 ' + badgeCls }, status)
+                );
+              })
+            )
+          ),
+
+          // Filterable FAQ Explorer
+          e('div', { id: 'faq-explorer', className: 'space-y-gutter-lg' },
+            e('div', { className: 'flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md' },
+              e('div', null,
+                e('span', { className: 'font-mono-tech text-label-sm text-primary uppercase' }, 'Frequently Asked Questions'),
+                e('h2', { className: 'font-headline text-headline-lg text-on-surface mt-gutter-xs' }, 'Everything you need to know before installing')
+              ),
+              e('div', { className: 'w-full lg:w-80 relative' },
+                e('input', {
+                  type: 'search',
+                  value: searchQuery,
+                  onChange: ev => setSearchQuery(ev.target.value),
+                  placeholder: 'Filter questions...',
+                  'aria-label': 'Filter frequently asked questions',
+                  className: 'w-full rounded-full bg-surface-container border border-outline-variant text-on-surface px-gutter-lg py-gutter-sm font-body text-body-md focus:border-primary focus:outline-none'
+                })
+              )
+            ),
+
+            e('div', { className: 'flex flex-wrap gap-gutter-xs' },
+              CATEGORIES.map(cat => {
+                const active = activeCat === cat;
+                return e('button', {
+                  key: cat,
+                  type: 'button',
+                  onClick: () => setActiveCat(cat),
+                  className: 'px-gutter-md py-gutter-xs rounded-full font-label text-label-lg border transition-colors ' +
+                    (active ? 'bg-primary-container text-on-primary-container border-primary' : 'bg-surface-container text-on-surface-variant border-outline-variant hover:text-on-surface')
+                }, cat);
+              })
+            ),
+
+            e('div', { className: 'space-y-gutter-sm' },
+              filteredFaqs.length === 0
+                ? e('div', { className: 'p-gutter-xl rounded-lg bg-surface-container border border-outline-variant text-center' },
+                    e('p', { className: 'font-body text-body-md text-on-surface-variant' }, 'No matching questions found. Try clearing your filter.')
+                  )
+                : filteredFaqs.map(item => {
+                    const isOpen = openId === item.id;
+                    return e('div', { key: item.id, className: 'rounded-lg bg-surface-container border border-outline-variant overflow-hidden' },
+                      e('button', {
+                        type: 'button',
+                        'aria-expanded': isOpen ? 'true' : 'false',
+                        onClick: () => setOpenId(isOpen ? null : item.id),
+                        className: 'w-full p-gutter-lg flex items-center justify-between gap-gutter-md text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary'
+                      },
+                        e('div', { className: 'flex flex-col sm:flex-row sm:items-center gap-gutter-xs sm:gap-gutter-md' },
+                          e('span', { className: 'font-mono-tech text-label-sm text-primary uppercase shrink-0' }, item.cat),
+                          e('span', { className: 'font-title text-title-md text-on-surface' }, item.q)
+                        ),
+                        e(LucideSvg, { name: isOpen ? 'chevron-up' : 'chevron-down', className: 'w-5 h-5 text-on-surface-variant shrink-0' })
+                      ),
+                      e(AnimatePresence, { initial: false },
+                        isOpen && e(motion.div, {
+                          key: 'ans-' + item.id,
+                          initial: { opacity: 0, height: 0 },
+                          animate: { opacity: 1, height: 'auto' },
+                          exit: { opacity: 0, height: 0 },
+                          transition: { duration: 0.2 },
+                          className: 'px-gutter-lg pb-gutter-lg pt-0 border-t border-outline-variant/60'
+                        },
+                          e('p', { className: 'font-body text-body-md text-on-surface-variant pt-gutter-md' }, item.a)
+                        )
+                      )
+                    );
+                  })
+            )
+          )
+        );
+      }
+
+      ReactDOM.createRoot(rootEl).render(e(FaqTrustApp));
+    })();
+
+    // GSAP + ScrollTrigger
+    (function initGSAPMotion() {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !window.gsap) return;
+      const gsap = window.gsap;
+      if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
+
+      gsap.from('.gsap-hero-stagger', {
+        y: 16,
+        opacity: 0,
+        duration: 0.65,
+        ease: 'power3.out',
+        clearProps: 'transform'
+      });
+
+      if (window.ScrollTrigger) {
+        gsap.utils.toArray('.gsap-reveal').forEach((el) => {
+          gsap.from(el, {
+            y: 20,
+            opacity: 0,
+            duration: 0.55,
+            ease: 'power2.out',
+            clearProps: 'transform',
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
