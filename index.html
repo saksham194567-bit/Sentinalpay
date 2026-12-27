@@ -1,0 +1,958 @@
+﻿<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE SENTINEL â€” Complete Edition | SentinelPay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F3D2F',
+        'on-primary': '#F3EEE2',
+        'primary-container': '#D6F9E4',
+        'on-primary-container': '#022114',
+        'secondary': '#8D7443',
+        'on-secondary': '#070707',
+        'secondary-container': '#FFEFD6',
+        'on-secondary-container': '#261900',
+        'surface': '#F3EEE2',
+        'surface-container-low': '#EDE7D8',
+        'surface-container': '#E7E2D6',
+        'surface-container-high': '#DFD9CA',
+        'surface-container-highest': '#D5CEBE',
+        'on-surface': '#1C1A17',
+        'on-surface-variant': '#49473E',
+        'outline': '#8D7443',
+        'outline-variant': '#CAC6BB',
+        'error': '#6E1F1F',
+        'on-error': '#F3EEE2',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#482726',
+        'success': '#1F3D2F',
+        'on-success': '#F3EEE2',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '0px',
+        'DEFAULT': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'full': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '24px',
+        'section-md': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"EB Garamond"', 'sans-serif'],
+        'label': ['"EB Garamond"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '31px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body { background-color: #F3EEE2; color: #1C1A17; font-family: "EB Garamond", serif; }
+    .font-mono-ledger { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+    .double-rule-y { border-top: 3px double #8D7443; border-bottom: 3px double #8D7443; }
+    .double-rule-top { border-top: 3px double #8D7443; }
+    .double-rule-bottom { border-bottom: 3px double #8D7443; }
+    .small-caps-label { font-variant-caps: all-small-caps; letter-spacing: 0.08em; }
+    .drop-cap::first-letter {
+      float: left; font-family: "Playfair Display", serif; font-weight: 700;
+      font-size: 3rem; line-height: 0.82; padding-top: 0.14rem; padding-right: 0.42rem; color: #1C1A17;
+    }
+    .paper-cutout {
+      background-color: #EDE7D8;
+      box-shadow: 0 10px 22px rgba(28, 26, 23, 0.10);
+      clip-path: polygon(0% 1%, 4% 0%, 9% 2%, 15% 0%, 22% 1%, 30% 0%, 38% 2%, 47% 0%, 56% 1%, 65% 0%, 74% 2%, 83% 0%, 91% 1%, 97% 0%, 100% 2%, 100% 98%, 95% 100%, 88% 98%, 80% 100%, 71% 98%, 62% 100%, 52% 98%, 43% 100%, 34% 98%, 25% 100%, 16% 98%, 8% 100%, 2% 98%, 0% 100%);
+    }
+    .archival-tape { background-color: #DFD9CA; border: 1px solid #CAC6BB; }
+    .red-underline { text-decoration: underline; text-decoration-color: #6E1F1F; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .coupon-cutout { background-color: #EDE7D8; border: 2px dashed #8D7443; box-shadow: 0 10px 22px rgba(28, 26, 23, 0.08); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- STICKY BROADSHEET MASTHEAD & 7-SECTION NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+      <div class="max-w-6xl mx-auto px-gutter-md lg:px-gutter-xl pt-gutter-sm pb-gutter-xs">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-outline-variant">
+          <span class="font-mono-ledger text-label-sm text-on-surface-variant uppercase">SENTINELPAY Â· OFFLINE-FIRST ANDROID LEDGER</span>
+          <span class="font-mono-ledger text-label-sm text-on-surface-variant uppercase">SUNDAY, 27 DECEMBER 2026</span>
+          <span class="font-mono-ledger text-label-sm text-primary uppercase">COMPLETE 7-SECTION EDITION</span>
+        </div>
+
+        <div class="py-gutter-xs text-center double-rule-bottom">
+          <a href="#sec-home" class="inline-block">
+            <span class="font-display text-headline-lg-mobile tracking-tight text-on-surface font-bold">THE SENTINEL</span>
+          </a>
+        </div>
+
+        <div class="flex items-center justify-between py-gutter-xs gap-gutter-sm">
+          <nav aria-label="Section navigation" class="hidden lg:flex flex-wrap items-center gap-gutter-md">
+            <a href="#sec-home" data-nav-section="sec-home" class="nav-spy-link font-label text-label-lg uppercase text-primary font-semibold border-b-2 border-primary pb-0.5">1. Home</a>
+            <a href="#sec-problems" data-nav-section="sec-problems" class="nav-spy-link font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface pb-0.5">2. Problems</a>
+            <a href="#sec-product" data-nav-section="sec-product" class="nav-spy-link font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface pb-0.5">3. Product</a>
+            <a href="#sec-impact" data-nav-section="sec-impact" class="nav-spy-link font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface pb-0.5">4. Impact</a>
+            <a href="#sec-research" data-nav-section="sec-research" class="nav-spy-link font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface pb-0.5">5. Research</a>
+            <a href="#sec-reviews" data-nav-section="sec-reviews" class="nav-spy-link font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface pb-0.5">6. Reviews</a>
+            <a href="#sec-faq-ending" data-nav-section="sec-faq-ending" class="nav-spy-link font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface pb-0.5">7. FAQ &amp; App</a>
+          </nav>
+
+          <button id="mobile-nav-btn" type="button" onclick="toggleBroadsheetNav()" aria-expanded="false" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs border border-outline bg-surface-container-low font-label text-label-lg uppercase">
+            <i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>
+            Sections
+          </button>
+
+          <a href="https://github.com/saksham194567-bit/Sentinalpay/releases/download/v0.1.0/app-debug.apk" download="SentinelPay-debug-v0.1.0.apk" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-primary text-on-primary font-label text-label-lg uppercase shrink-0">
+            Get the App
+          </a>
+        </div>
+
+        <div id="mobile-nav-drawer" hidden class="lg:hidden pb-gutter-md border-t border-outline-variant pt-gutter-sm flex flex-col gap-gutter-xs">
+          <a href="#sec-home" onclick="toggleBroadsheetNav()" class="font-label text-label-lg uppercase text-primary">1. Home</a>
+          <a href="#sec-problems" onclick="toggleBroadsheetNav()" class="font-label text-label-lg uppercase text-on-surface">2. Problems &amp; Consequences</a>
+          <a href="#sec-product" onclick="toggleBroadsheetNav()" class="font-label text-label-lg uppercase text-on-surface">3. Our Product</a>
+          <a href="#sec-impact" onclick="toggleBroadsheetNav()" class="font-label text-label-lg uppercase text-on-surface">4. How It Makes Impact</a>
+          <a href="#sec-research" onclick="toggleBroadsheetNav()" class="font-label text-label-lg uppercase text-on-surface">5. Papers &amp; Research</a>
+          <a href="#sec-reviews" onclick="toggleBroadsheetNav()" class="font-label text-label-lg uppercase text-on-surface">6. Reader Correspondence</a>
+          <a href="#sec-faq-ending" onclick="toggleBroadsheetNav()" class="font-label text-label-lg uppercase text-on-surface">7. FAQ &amp; Download</a>
+        </div>
+      </div>
+      <div class="w-full h-0.5 bg-surface-container">
+        <div id="reading-progress" class="h-full bg-primary transition-all duration-150" style="width: 0%;"></div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-section-sm space-y-section-md">
+
+      <!-- SECTION 1: HOME -->
+      <section id="sec-home" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl pb-section-md border-b-2 border-outline items-start">
+        <div class="lg:col-span-6 space-y-gutter-md lg:pr-gutter-lg lg:border-r lg:border-outline-variant">
+          <span class="font-mono-ledger text-label-sm text-primary uppercase block">SECTION I Â· THE FRONT PAGE</span>
+          <h1 class="font-display text-display-lg-mobile md:text-headline-lg-mobile text-on-surface leading-tight">
+            Read twice. Pay once.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface drop-cap">
+            SentinelPay is an offline-first Android ledger that examines suspicious payment requests, highlights changed payee details, and surfaces scam signs before you authorize a transfer.
+          </p>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Quiet, legible, and private by construction. Every check runs locally on your handset without transmitting your messages or beneficiary records to external servers.
+          </p>
+          <div class="pt-gutter-sm flex flex-wrap items-center gap-gutter-md">
+            <a href="https://github.com/saksham194567-bit/Sentinalpay/releases/download/v0.1.0/app-debug.apk" download="SentinelPay-debug-v0.1.0.apk" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md bg-primary text-on-primary font-label text-label-lg uppercase">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              Get the App
+            </a>
+            <a href="#sec-product" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md bg-surface-container-low text-on-surface border border-outline font-label text-label-lg uppercase hover:bg-surface-container">
+              Inspect Screens
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center">
+          <div class="sm:col-span-5 space-y-gutter-md">
+            <article class="paper-cutout border border-outline p-gutter-md -rotate-2 relative">
+              <div class="archival-tape w-16 h-4 mx-auto -mt-6 mb-gutter-xs"></div>
+              <span class="font-mono-ledger text-label-sm text-error uppercase block">CLIPPING Â· 2026</span>
+              <h2 class="font-headline text-title-md text-on-surface mt-gutter-xs">
+                UPI fraud: Rs 1,701.29 crore in eight months
+              </h2>
+              <span class="font-mono-ledger text-label-sm text-on-surface-variant block mt-gutter-xs">Business Standard</span>
+            </article>
+            <article class="paper-cutout border border-outline p-gutter-md rotate-1 relative">
+              <div class="archival-tape w-14 h-4 mx-auto -mt-6 mb-gutter-xs"></div>
+              <span class="font-mono-ledger text-label-sm text-on-surface-variant uppercase block">LEDGER PRINCIPLE</span>
+              <p class="font-body text-body-md text-on-surface mt-gutter-xs">
+                â€œA genuine creditor waits for a telephone callback.â€
+              </p>
+            </article>
+          </div>
+
+          <div class="sm:col-span-7">
+            <div class="bg-surface border-2 border-on-surface p-gutter-md shadow-lg">
+              <div class="flex items-center justify-between pb-gutter-xs mb-gutter-sm border-b border-outline">
+                <span class="font-mono-ledger text-label-sm text-on-surface-variant">ANDROID Â· OFFLINE</span>
+                <span class="font-mono-ledger text-label-sm text-primary uppercase">SENTINELPAY</span>
+              </div>
+              <div class="text-center py-gutter-xs double-rule-y mb-gutter-sm">
+                <span class="font-display text-title-lg text-on-surface font-bold">THE SENTINEL</span>
+              </div>
+              <div class="bg-error-container border border-error p-gutter-sm mb-gutter-sm">
+                <span class="font-mono-ledger text-label-sm text-error uppercase block">CAUTION Â· CHANGED PAYEE</span>
+                <p class="font-title text-title-md text-on-surface mt-gutter-xs">Apex Studio Supply</p>
+                <p class="font-mono-ledger text-label-sm text-error mt-gutter-xs">Acct ending 8841 (was 3910)</p>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Supplier name matches your local ledger, but the account suffix changed since 14 Nov.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: PROBLEMS & CONSEQUENCES -->
+      <section id="sec-problems" class="pb-section-md border-b-2 border-outline space-y-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div>
+            <span class="font-mono-ledger text-label-sm text-error uppercase block mb-gutter-xs">SECTION II Â· PROBLEMS &amp; CONSEQUENCES</span>
+            <h2 class="font-headline text-headline-lg-mobile text-on-surface">
+              Why hasty digital payments carry lasting consequences.
+            </h2>
+          </div>
+          <span class="font-mono-ledger text-label-sm text-on-surface-variant px-gutter-md py-gutter-xs border border-outline bg-surface-container-low shrink-0">
+            Last updated: 27 December 2026
+          </span>
+        </div>
+
+        <p class="font-body text-body-lg text-on-surface-variant max-w-4xl">
+          Instant transfers settle in seconds, leaving households and small firms with little recourse once funds move. Documented dispatches show how social engineering, altered invoices, and compromised payment pages compound financial loss.
+        </p>
+
+        <!-- LEDGER OF LOSS CALLOUT STRIP -->
+        <div class="grid grid-cols-1 md:grid-cols-3 border border-outline bg-surface-container-low double-rule-y">
+          <div class="p-gutter-md md:border-r md:border-outline-variant">
+            <span class="font-mono-ledger text-label-sm text-error uppercase block">UPI FRAUD VOLUME Â· APRâ€“NOV 2026</span>
+            <span class="font-display text-headline-lg-mobile text-on-surface font-bold block mt-gutter-xs">19.45 Lakh</span>
+            <span class="font-body text-body-md text-on-surface-variant">Reported cases in eight months (Business Standard)</span>
+          </div>
+          <div class="p-gutter-md md:border-r md:border-outline-variant border-t md:border-t-0 border-outline-variant">
+            <span class="font-mono-ledger text-label-sm text-error uppercase block">DOCUMENTED LOSSES</span>
+            <span class="font-display text-headline-lg-mobile text-on-surface font-bold block mt-gutter-xs">Rs 1,701.29 Cr</span>
+            <span class="font-body text-body-md text-on-surface-variant">Household &amp; merchant debits before recourse</span>
+          </div>
+          <div class="p-gutter-md border-t md:border-t-0 border-outline-variant">
+            <span class="font-mono-ledger text-label-sm text-on-surface-variant uppercase block">CHECKOUT COMPROMISES</span>
+            <span class="font-display text-headline-lg-mobile text-on-surface font-bold block mt-gutter-xs">300+ Pages</span>
+            <span class="font-body text-body-md text-on-surface-variant">Card-stealing scripts across 8 countries (THN)</span>
+          </div>
+        </div>
+
+        <!-- DISPATCH FILTER TABS -->
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter documented dispatches">
+          <button type="button" onclick="filterDispatches(&#39;all&#39;, this)" class="dispatch-filter-btn px-gutter-md py-gutter-xs border border-primary bg-primary text-on-primary font-label text-label-lg uppercase">All Dispatches (4)</button>
+          <button type="button" onclick="filterDispatches(&#39;rails&#39;, this)" class="dispatch-filter-btn px-gutter-md py-gutter-xs border border-outline bg-surface-container-low text-on-surface font-label text-label-lg uppercase hover:bg-surface-container">Instant Rails</button>
+          <button type="button" onclick="filterDispatches(&#39;skimming&#39;, this)" class="dispatch-filter-btn px-gutter-md py-gutter-xs border border-outline bg-surface-container-low text-on-surface font-label text-label-lg uppercase hover:bg-surface-container">Web Skimming</button>
+          <button type="button" onclick="filterDispatches(&#39;breach&#39;, this)" class="dispatch-filter-btn px-gutter-md py-gutter-xs border border-outline bg-surface-container-low text-on-surface font-label text-label-lg uppercase hover:bg-surface-container">Data Breaches</button>
+        </div>
+
+        <div id="dispatches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+          <article data-dispatch-cat="rails" class="dispatch-card paper-cutout border border-outline p-gutter-lg -rotate-1 relative flex flex-col justify-between">
+            <div>
+              <div class="archival-tape w-16 h-4 mx-auto -mt-7 mb-gutter-sm"></div>
+              <span class="font-mono-ledger text-label-sm text-error uppercase block mb-gutter-xs">BUSINESS STANDARD Â· APRâ€“NOV 2026</span>
+              <h3 class="font-headline text-headline-md text-on-surface mb-gutter-xs">
+                UPI fraud: 19.45 lakh cases, Rs 1,701.29 crore
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Urgent collect requests and spoofed merchant handles drained household savings across instant rails before victims realized a debit had been authorized.
+              </p>
+            </div>
+            <a href="https://www.business-standard.com/" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg uppercase text-primary border-b border-primary self-start mt-gutter-md">
+              Read the original
+            </a>
+          </article>
+
+          <article data-dispatch-cat="skimming" class="dispatch-card paper-cutout border border-outline p-gutter-lg rotate-1 relative flex flex-col justify-between">
+            <div>
+              <div class="archival-tape w-16 h-4 mx-auto -mt-7 mb-gutter-sm"></div>
+              <span class="font-mono-ledger text-label-sm text-error uppercase block mb-gutter-xs">THE HACKER NEWS Â· DEC 2026</span>
+              <h3 class="font-headline text-headline-md text-on-surface mb-gutter-xs">
+                Card-stealing code on 300+ payment pages in eight countries
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Silent skimming scripts captured checkout details while storefronts looked normal, turning routine online purchases into unauthorized charges.
+              </p>
+            </div>
+            <a href="https://thehackernews.com/" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg uppercase text-primary border-b border-primary self-start mt-gutter-md">
+              Read the original
+            </a>
+          </article>
+
+          <article data-dispatch-cat="breach" class="dispatch-card paper-cutout border border-outline p-gutter-lg rotate-1 relative flex flex-col justify-between">
+            <div>
+              <div class="archival-tape w-16 h-4 mx-auto -mt-7 mb-gutter-sm"></div>
+              <span class="font-mono-ledger text-label-sm text-on-surface-variant uppercase block mb-gutter-xs">STATE OF SURVEILLANCE Â· DEC 2026</span>
+              <h3 class="font-headline text-headline-md text-on-surface mb-gutter-xs">
+                MoneyGram to pay $5 million over 2024 cyberattack
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Centralized data breaches disrupt remittance access and expose personal recordsâ€”demonstrating why security tools should keep user data on-device.
+              </p>
+            </div>
+            <a href="https://stateofsurveillance.org/" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg uppercase text-primary border-b border-primary self-start mt-gutter-md">
+              Read the original
+            </a>
+          </article>
+
+          <article data-dispatch-cat="breach" class="dispatch-card paper-cutout border border-outline p-gutter-lg -rotate-1 relative flex flex-col justify-between">
+            <div>
+              <div class="archival-tape w-16 h-4 mx-auto -mt-7 mb-gutter-sm"></div>
+              <span class="font-mono-ledger text-label-sm text-on-surface-variant uppercase block mb-gutter-xs">SECURITY BOULEVARD Â· DEC 2026</span>
+              <h3 class="font-headline text-headline-md text-on-surface mb-gutter-xs">
+                Poland grid operator takes website offline after cyberattack
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                When public web services go dark during an incident, offline-capable local verification ensures everyday checks remain available.
+              </p>
+            </div>
+            <a href="https://securityboulevard.com/" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg uppercase text-primary border-b border-primary self-start mt-gutter-md">
+              Read the original
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 3: OUR PRODUCT -->
+      <section id="sec-product" class="pb-section-md border-b-2 border-outline space-y-gutter-xl">
+        <div>
+          <span class="font-mono-ledger text-label-sm text-primary uppercase block mb-gutter-xs">SECTION III Â· OUR PRODUCT</span>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface mb-gutter-xs">
+            Three Android ledger screens, and how a scam message is dissected.
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-3xl">
+            Every screen separates incoming claims from verified local records, underlining exact warning signs in oxblood ink.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl items-start">
+          <div class="space-y-gutter-sm">
+            <div class="paper-cutout border border-outline p-gutter-md -rotate-1 relative">
+              <div class="archival-tape w-14 h-4 mx-auto -mt-6 mb-gutter-sm"></div>
+              <div class="bg-surface border-2 border-on-surface p-gutter-md">
+                <span class="font-mono-ledger text-label-sm text-on-surface-variant block pb-gutter-xs mb-gutter-sm border-b border-outline">PLATE I Â· EXAMINE REQUEST</span>
+                <h3 class="font-headline text-title-lg text-on-surface mb-gutter-xs">Check a Request</h3>
+                <p class="font-body text-body-md text-on-surface-variant mb-gutter-sm">
+                  &#34;Customs fee Rs 1,450 due within 2 hours at quick-parcel[.]example&#34;
+                </p>
+                <div class="bg-error-container border border-error p-gutter-sm">
+                  <span class="font-mono-ledger text-label-sm text-error uppercase">2 WARNING SIGNS</span>
+                  <p class="font-body text-body-md text-on-surface mt-gutter-xs">2-hour deadline; unverified link.</p>
+                </div>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant pl-gutter-sm border-l-2 border-outline">
+              <strong class="text-on-surface">Margin Note:</strong> Paste any SMS or invoice text manually without granting background permissions.
+            </p>
+          </div>
+
+          <div class="space-y-gutter-sm">
+            <div class="paper-cutout border border-outline p-gutter-md rotate-1 relative">
+              <div class="archival-tape w-14 h-4 mx-auto -mt-6 mb-gutter-sm"></div>
+              <div class="bg-surface border-2 border-on-surface p-gutter-md">
+                <span class="font-mono-ledger text-label-sm text-error block pb-gutter-xs mb-gutter-sm border-b border-outline">PLATE II Â· PAYEE DIFF</span>
+                <h3 class="font-headline text-title-lg text-on-surface mb-gutter-xs">Changed Payee Warning</h3>
+                <div class="bg-error-container border border-error p-gutter-sm mb-gutter-xs">
+                  <span class="font-mono-ledger text-label-sm text-error uppercase">MISMATCH: APEX STUDIO</span>
+                  <p class="font-mono-ledger text-label-sm text-on-surface-variant mt-gutter-xs">Saved: â€¢â€¢â€¢â€¢ 3910</p>
+                  <p class="font-mono-ledger text-label-sm text-error">Incoming: â€¢â€¢â€¢â€¢ 8841</p>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">Confirm via saved phone number.</p>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant pl-gutter-sm border-l-2 border-outline">
+              <strong class="text-on-surface">Margin Note:</strong> Catches single-digit beneficiary substitutions on familiar supplier invoices.
+            </p>
+          </div>
+
+          <div class="space-y-gutter-sm">
+            <div class="paper-cutout border border-outline p-gutter-md -rotate-1 relative">
+              <div class="archival-tape w-14 h-4 mx-auto -mt-6 mb-gutter-sm"></div>
+              <div class="bg-surface border-2 border-on-surface p-gutter-md">
+                <span class="font-mono-ledger text-label-sm text-primary block pb-gutter-xs mb-gutter-sm border-b border-outline">PLATE III Â· CLEAR</span>
+                <h3 class="font-headline text-title-lg text-on-surface mb-gutter-xs">No Warning Signs Found</h3>
+                <div class="bg-primary-container border border-primary p-gutter-sm mb-gutter-xs">
+                  <span class="font-mono-ledger text-label-sm text-primary uppercase">KNOWN PAYEE MATCH</span>
+                  <p class="font-body text-body-md text-on-surface mt-gutter-xs">Matches K. Mehta &amp; Sons (â€¢â€¢â€¢â€¢ 2044).</p>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">Proceed only if you recognize the request.</p>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant pl-gutter-sm border-l-2 border-outline">
+              <strong class="text-on-surface">Margin Note:</strong> Clear ledger matches still encourage deliberate human confirmation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Examine a Payment Ledger Workbench -->
+        <div class="pt-gutter-md double-rule-top space-y-gutter-md">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div>
+              <span class="font-mono-ledger text-label-sm text-primary uppercase block mb-gutter-xs">INTERACTIVE LEDGER DESK Â· TRY IT YOURSELF</span>
+              <h3 class="font-headline text-headline-md text-on-surface">
+                Examine a payment request in red pencil
+              </h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Preset payment scenarios">
+              <button type="button" onclick="loadSpecimen(&#39;utility&#39;, this)" class="specimen-preset-btn px-gutter-md py-gutter-xs border border-primary bg-primary text-on-primary font-label text-label-lg uppercase">Utility SMS</button>
+              <button type="button" onclick="loadSpecimen(&#39;vendor&#39;, this)" class="specimen-preset-btn px-gutter-md py-gutter-xs border border-outline bg-surface-container-low text-on-surface font-label text-label-lg uppercase hover:bg-surface-container">Changed Vendor</button>
+              <button type="button" onclick="loadSpecimen(&#39;clean&#39;, this)" class="specimen-preset-btn px-gutter-md py-gutter-xs border border-outline bg-surface-container-low text-on-surface font-label text-label-lg uppercase hover:bg-surface-container">Known Payee</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <div class="lg:col-span-6 space-y-gutter-md">
+              <div class="paper-cutout border border-outline p-gutter-lg">
+                <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                  <span id="workbench-status-badge" class="font-mono-ledger text-label-sm text-error uppercase">3 WARNING SIGNS Â· RED PENCIL</span>
+                  <span class="font-mono-ledger text-label-sm text-on-surface-variant uppercase">LOCAL SCRUTINY</span>
+                </div>
+                <p id="workbench-annotated-text" class="font-body text-body-lg text-on-surface leading-relaxed">
+                  &#34;Your electricity meter will be disconnected <span class="red-underline font-semibold">tonight at 9:30 PM</span>. Call <span class="red-underline font-semibold">officer +91 98XXX-00412</span> or pay Rs 1,280 via <span class="red-underline font-semibold">utility-bill-desk[.]example</span> immediately.&#34;
+                </p>
+              </div>
+
+              <div class="bg-surface-container-low border border-outline p-gutter-md space-y-gutter-sm">
+                <label for="custom-specimen-input" class="font-mono-ledger text-label-sm text-on-surface-variant uppercase block">
+                  OR PASTE ANY SUSPICIOUS MESSAGE TO TEST LOCALLY
+                </label>
+                <textarea id="custom-specimen-input" rows="2" placeholder="e.g. Urgent: Parcel held at customs. Pay Rs 950 within 2 hours at parcel-verify[.]example" class="w-full bg-surface border border-outline p-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0"></textarea>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono-ledger text-label-sm text-on-surface-variant">Evaluated in your browser Â· Zero data sent</span>
+                  <button type="button" onclick="examineCustomText()" class="px-gutter-md py-gutter-xs bg-primary text-on-primary border border-primary font-label text-label-lg uppercase hover:opacity-90">
+                    Examine Text
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="workbench-notes-list" class="lg:col-span-6 space-y-gutter-sm">
+              <div class="p-gutter-sm bg-surface-container-low border-l-4 border-error">
+                <span class="font-mono-ledger text-label-sm text-error block">1. Artificial deadline (&#34;tonight at 9:30 PM&#34;)</span>
+                <p class="font-body text-body-md text-on-surface-variant">Creates panic so you skip checking your official utility portal.</p>
+              </div>
+              <div class="p-gutter-sm bg-surface-container-low border-l-4 border-error">
+                <span class="font-mono-ledger text-label-sm text-error block">2. Personal callback (&#34;+91 98XXX-00412&#34;)</span>
+                <p class="font-body text-body-md text-on-surface-variant">Redirects you to an unverified mobile number instead of a published helpline.</p>
+              </div>
+              <div class="p-gutter-sm bg-surface-container-low border-l-4 border-error">
+                <span class="font-mono-ledger text-label-sm text-error block">3. Unrecognized link (&#34;utility-bill-desk[.]example&#34;)</span>
+                <p class="font-body text-body-md text-on-surface-variant">Domain does not match any official electricity board record.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: HOW OUR PRODUCT MAKES IMPACT -->
+      <section id="sec-impact" class="pb-section-md border-b-2 border-outline space-y-gutter-lg">
+        <div>
+          <span class="font-mono-ledger text-label-sm text-primary uppercase block mb-gutter-xs">SECTION IV Â· HOW OUR PRODUCT MAKES IMPACT</span>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface">
+            Introducing a deliberate pause before money leaves your hand.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <article class="p-gutter-lg bg-surface-container-low border border-outline">
+            <span class="font-mono-ledger text-label-sm text-primary uppercase block mb-gutter-xs">01 Â· ZERO CONNECTIVITY DEPENDENCY</span>
+            <h3 class="font-headline text-headline-md text-on-surface mb-gutter-xs">Works in transit &amp; low-signal zones</h3>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Because payee comparisons and urgency rules live on your handset, scrutiny never stalls waiting for a remote server.
+            </p>
+          </article>
+
+          <article class="p-gutter-lg bg-surface-container-low border border-outline">
+            <span class="font-mono-ledger text-label-sm text-primary uppercase block mb-gutter-xs">02 Â· LOCAL LEDGER MEMORY</span>
+            <h3 class="font-headline text-headline-md text-on-surface mb-gutter-xs">Catches quiet beneficiary edits</h3>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Turns your own past verified transfers into an automatic reference check whenever an invoice arrives with altered digits.
+            </p>
+          </article>
+
+          <article class="p-gutter-lg bg-surface-container-low border border-outline">
+            <span class="font-mono-ledger text-label-sm text-error uppercase block mb-gutter-xs">03 Â· HONEST UNCERTAINTY</span>
+            <h3 class="font-headline text-headline-md text-on-surface mb-gutter-xs">Never marks unknown accounts safe</h3>
+            <p class="font-body text-body-md text-on-surface-variant">
+              When a first-time payee has no local history, SentinelPay states &#34;Insufficient Data&#34; instead of offering false reassurance.
+            </p>
+          </article>
+        </div>
+
+        <!-- SIDE-BY-SIDE PAYEE DIFF & OFFLINE CAPABILITY MATRIX -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl pt-gutter-md double-rule-top">
+          <div class="lg:col-span-6 bg-surface-container-low border border-outline p-gutter-lg space-y-gutter-sm">
+            <span class="font-mono-ledger text-label-sm text-primary uppercase block">BENEFICIARY DIFF Â· AT A GLANCE</span>
+            <h3 class="font-headline text-headline-md text-on-surface">
+              Why a 4-digit substitution slips past ordinary screens
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+              <div class="bg-surface border border-outline p-gutter-sm">
+                <span class="font-mono-ledger text-label-sm text-on-surface-variant uppercase block mb-gutter-xs">ORDINARY TRANSFER SCREEN</span>
+                <p class="font-title text-title-md text-on-surface">Apex Studio Supply</p>
+                <p class="font-mono-ledger text-label-sm text-on-surface-variant mt-gutter-xs">Acct: â€¢â€¢â€¢â€¢ 8841</p>
+                <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Looks routine. No prior record shown.</p>
+              </div>
+              <div class="bg-error-container border border-error p-gutter-sm">
+                <span class="font-mono-ledger text-label-sm text-error uppercase block mb-gutter-xs">SENTINELPAY LEDGER DIFF</span>
+                <p class="font-title text-title-md text-on-surface">Apex Studio Supply</p>
+                <p class="font-mono-ledger text-label-sm text-on-surface-variant mt-gutter-xs">Saved: â€¢â€¢â€¢â€¢ 3910</p>
+                <p class="font-mono-ledger text-label-sm text-error">New: â€¢â€¢â€¢â€¢ 8841 (Changed)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-surface-container-low border border-outline p-gutter-lg space-y-gutter-sm">
+            <span class="font-mono-ledger text-label-sm text-on-surface-variant uppercase block">VERIFICATION BOUNDARIES</span>
+            <h3 class="font-headline text-headline-md text-on-surface">
+              What runs offline vs. what stays honest
+            </h3>
+            <div class="divide-y divide-outline-variant border-t border-b border-outline">
+              <div class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-md text-on-surface">Urgency &amp; deadline phrasing</span>
+                <span class="font-mono-ledger text-label-sm text-primary uppercase">100% OFFLINE</span>
+              </div>
+              <div class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-md text-on-surface">Saved payee digit comparison</span>
+                <span class="font-mono-ledger text-label-sm text-primary uppercase">100% OFFLINE</span>
+              </div>
+              <div class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-md text-on-surface">Suspicious link &amp; callback patterns</span>
+                <span class="font-mono-ledger text-label-sm text-primary uppercase">100% OFFLINE</span>
+              </div>
+              <div class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-md text-on-surface">First-time unknown bank account</span>
+                <span class="font-mono-ledger text-label-sm text-error uppercase">INSUFFICIENT DATA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: PAPERS & RESEARCH PROOFS -->
+      <section id="sec-research" class="pb-section-md border-b-2 border-outline space-y-gutter-lg">
+        <div>
+          <span class="font-mono-ledger text-label-sm text-primary uppercase block mb-gutter-xs">SECTION V Â· PAPERS &amp; RESEARCH PROOFS</span>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface">
+            Deterministic Payment Scrutiny Without Mandatory Cloud Telemetry
+          </h2>
+        </div>
+
+        <!-- THREE-LAYER SCRUTINY SCHEMATIC -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="bg-surface border-2 border-on-surface p-gutter-md">
+            <span class="font-mono-ledger text-label-sm text-primary uppercase block">LAYER 01 Â· PAYEE DIFFING</span>
+            <h3 class="font-headline text-title-lg text-on-surface mt-gutter-xs">Compare against local ledger</h3>
+            <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+              Checks incoming account suffixes and VPA handles against your encrypted on-device history.
+            </p>
+          </div>
+          <div class="bg-surface border-2 border-on-surface p-gutter-md">
+            <span class="font-mono-ledger text-label-sm text-primary uppercase block">LAYER 02 Â· STRUCTURAL RULES</span>
+            <h3 class="font-headline text-title-lg text-on-surface mt-gutter-xs">Inspect urgency &amp; links</h3>
+            <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+              Flags artificial cutoffs, personal callback numbers, and unfamiliar domains deterministically.
+            </p>
+          </div>
+          <div class="bg-surface border-2 border-on-surface p-gutter-md">
+            <span class="font-mono-ledger text-label-sm text-error uppercase block">LAYER 03 Â· EXPLICIT VERDICT</span>
+            <h3 class="font-headline text-title-lg text-on-surface mt-gutter-xs">Guidance or Insufficient Data</h3>
+            <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+              Explains every underlined sign in plain language, or states &#34;Insufficient Data&#34; when unverified.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-low border border-outline p-gutter-lg">
+          <span class="font-label text-label-sm small-caps-label text-on-surface-variant uppercase block mb-gutter-xs">Abstract</span>
+          <p class="font-body text-body-lg text-on-surface">
+            Instant payment fraud frequently succeeds through human haste induced by artificial urgency or subtle beneficiary substitutions.<sup class="font-mono-ledger text-label-sm text-primary">[1]</sup> SentinelPay evaluates structural warning signs deterministically on-device using encrypted Android storage, preserving message privacy and reporting missing verification coverage explicitly.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+          <article class="md:pr-gutter-lg md:border-r md:border-outline-variant">
+            <h3 class="font-headline text-headline-md text-on-surface mb-gutter-xs">How SentinelPay decides</h3>
+            <p class="font-body text-body-md text-on-surface-variant drop-cap">
+              Each submitted request passes through three local layers: (1) beneficiary diffing against saved ledger records, (2) pattern inspection for cutoff deadlines, callback-avoidance phrases, and unfamiliar domains, and (3) plain-language verification guidance.<sup class="font-mono-ledger text-label-sm text-primary">[2]</sup>
+            </p>
+          </article>
+          <div>
+            <h3 class="font-headline text-headline-md text-on-surface mb-gutter-xs">Footnotes &amp; Primary Sources</h3>
+            <ul class="space-y-gutter-xs font-mono-ledger text-label-sm text-on-surface-variant">
+              <li>[1] Reserve &amp; Parliamentary Disclosures on UPI Fraud (Aprâ€“Nov 2026)</li>
+              <li>[2] Android Hardware-Backed Keystore Architecture (API 29+)</li>
+              <li>[3] National Cybercrime Helpline Protocol (Dial 1930)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: REVIEWS FROM PEOPLE (READER CORRESPONDENCE & FIELD NOTES) -->
+      <section id="sec-reviews" class="pb-section-md border-b-2 border-outline space-y-gutter-lg">
+        <div>
+          <span class="font-mono-ledger text-label-sm text-primary uppercase block mb-gutter-xs">SECTION VI Â· LETTERS TO THE LEDGER</span>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface">
+            Reader correspondence &amp; early field notes.
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Illustrative feedback from early Android testers evaluating SentinelPay in everyday payment workflows.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <article class="p-gutter-lg bg-surface-container-low border border-outline flex flex-col justify-between">
+            <p class="font-body text-body-lg text-on-surface italic mb-gutter-md">
+              â€œWhen a vendor invoice arrived with a new bank suffix, the red-pencil mismatch made me stop and telephone their office before wiring Rs 42,000.â€
+            </p>
+            <div class="pt-gutter-sm border-t border-outline-variant">
+              <span class="font-title text-title-md text-on-surface block">R. Kulkarni</span>
+              <span class="font-mono-ledger text-label-sm text-on-surface-variant">Small-Business Bookkeeper Â· Pune</span>
+            </div>
+          </article>
+
+          <article class="p-gutter-lg bg-surface-container-low border border-outline flex flex-col justify-between">
+            <p class="font-body text-body-lg text-on-surface italic mb-gutter-md">
+              â€œI appreciate that it never asks to read my entire SMS inbox. Pasting a suspicious parcel message takes five seconds and works offline on the train.â€
+            </p>
+            <div class="pt-gutter-sm border-t border-outline-variant">
+              <span class="font-title text-title-md text-on-surface block">M. Nair</span>
+              <span class="font-mono-ledger text-label-sm text-on-surface-variant">Independent Architect Â· Kochi</span>
+            </div>
+          </article>
+
+          <article class="p-gutter-lg bg-surface-container-low border border-outline flex flex-col justify-between">
+            <p class="font-body text-body-lg text-on-surface italic mb-gutter-md">
+              â€œNo flashing alarms or confusing scoresâ€”just plain English showing why a â€˜pay within 2 hoursâ€™ message looked wrong.â€
+            </p>
+            <div class="pt-gutter-sm border-t border-outline-variant">
+              <span class="font-title text-title-md text-on-surface block">S. Deshmukh</span>
+              <span class="font-mono-ledger text-label-sm text-on-surface-variant">Retired Educator Â· Nagpur</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 7: FAQ & ENDING PAGE (DOWNLOAD COUPON) -->
+      <section id="sec-faq-ending" class="space-y-section-sm">
+        <div>
+          <span class="font-mono-ledger text-label-sm text-primary uppercase block mb-gutter-xs">SECTION VII Â· QUESTIONS &amp; EDITION CLOSE</span>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface mb-gutter-md">
+            Frequently asked questions &amp; fraud response.
+          </h2>
+        </div>
+
+        <div class="bg-error-container border-2 border-error p-gutter-lg">
+          <span class="font-mono-ledger text-label-sm text-error uppercase block mb-gutter-xs">IF FRAUD HAS ALREADY OCCURRED</span>
+          <p class="font-body text-body-lg text-on-surface">
+            Call the National Cybercrime Helpline at <strong class="font-mono-ledger">1930</strong> immediately and notify your bank&#39;s fraud desk with the transaction reference ID.
+          </p>
+        </div>
+
+        <div class="space-y-gutter-sm">
+          <details class="bg-surface-container-low border border-outline p-gutter-md" open>
+            <summary class="flex items-center justify-between cursor-pointer list-none font-headline text-title-lg text-on-surface">
+              <span>Does SentinelPay work offline?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+            </summary>
+            <p class="font-body text-body-md text-on-surface-variant pt-gutter-sm mt-gutter-sm border-t border-outline-variant">
+              Yes. Core urgency heuristics, domain pattern checks, and saved payee comparisons run locally on your Android phone without internet access.
+            </p>
+          </details>
+
+          <details class="bg-surface-container-low border border-outline p-gutter-md">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-headline text-title-lg text-on-surface">
+              <span>What can SentinelPay not detect?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+            </summary>
+            <p class="font-body text-body-md text-on-surface-variant pt-gutter-sm mt-gutter-sm border-t border-outline-variant">
+              It cannot verify legal ownership of a first-time bank account, check live link reputation offline, or block transfers inside your banking app.
+            </p>
+          </details>
+
+          <details class="bg-surface-container-low border border-outline p-gutter-md">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-headline text-title-lg text-on-surface">
+              <span>Does SentinelPay read my entire SMS inbox or bank balance?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+            </summary>
+            <p class="font-body text-body-md text-on-surface-variant pt-gutter-sm mt-gutter-sm border-t border-outline-variant">
+              No. You paste or share only the specific payment message or invoice you want examined. SentinelPay never requests background SMS inbox access or banking credentials.
+            </p>
+          </details>
+
+          <details class="bg-surface-container-low border border-outline p-gutter-md">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-headline text-title-lg text-on-surface">
+              <span>Where is my saved payee ledger stored?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+            </summary>
+            <p class="font-body text-body-md text-on-surface-variant pt-gutter-sm mt-gutter-sm border-t border-outline-variant">
+              All beneficiary names, account suffixes, and examination notes stay encrypted on your handset using Android&#39;s hardware-backed Keystore (API 29+). Nothing is uploaded to a cloud server.
+            </p>
+          </details>
+
+          <details class="bg-surface-container-low border border-outline p-gutter-md">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-headline text-title-lg text-on-surface">
+              <span>Why does it sometimes state &#34;Insufficient Data&#34; instead of &#34;Safe&#34;?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+            </summary>
+            <p class="font-body text-body-md text-on-surface-variant pt-gutter-sm mt-gutter-sm border-t border-outline-variant">
+              Absence of urgency language does not prove a stranger is legitimate. When an account has no prior local history, SentinelPay states &#34;Insufficient Data&#34; so you never mistake silence for safety.
+            </p>
+          </details>
+
+          <details class="bg-surface-container-low border border-outline p-gutter-md">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-headline text-title-lg text-on-surface">
+              <span>What if a genuine supplier actually changed their bank account?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+            </summary>
+            <p class="font-body text-body-md text-on-surface-variant pt-gutter-sm mt-gutter-sm border-t border-outline-variant">
+              Call the supplier using the phone number already saved in your contactsâ€”never the number on the new invoiceâ€”to confirm the change before updating your local ledger.
+            </p>
+          </details>
+        </div>
+
+        <!-- ENDING DOWNLOAD COUPON CUTOUT -->
+        <div id="sec-download-coupon" class="coupon-cutout p-gutter-xl mt-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm mb-gutter-md border-b border-outline">
+            <span class="font-mono-ledger text-label-sm text-on-surface-variant uppercase">CLIPPABLE VOUCHER Â· ANDROID EDITION</span>
+            <span class="font-mono-ledger text-label-sm text-primary uppercase">ANDROID 10+ Â· PRE-RELEASE</span>
+          </div>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+            <div class="max-w-xl space-y-gutter-xs">
+              <h3 class="font-display text-headline-lg-mobile text-on-surface">
+                Obtain SentinelPay for Android
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                The debug APK is available for direct download below. Official Google Play and signed release builds will follow after pre-release verification completes.
+              </p>
+              <p class="font-mono-ledger text-label-sm text-on-surface-variant pt-gutter-xs">
+                SIGNED CHECKSUM (SHA-256): PENDING FINAL RELEASE BUILD Â· DEBUG APK AVAILABLE BELOW Â· ZERO NETWORK PERMISSION
+              </p>
+            </div>
+            <a href="https://github.com/saksham194567-bit/Sentinalpay/releases/download/v0.1.0/app-debug.apk" download="SentinelPay-debug-v0.1.0.apk" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md bg-primary text-on-primary border border-primary font-label text-label-lg uppercase shrink-0">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              Download for Android
+            </button>
+          </div>
+          <div id="release-status-note" hidden class="mt-gutter-md p-gutter-sm bg-surface border border-outline">
+            <span class="font-mono-ledger text-label-sm text-primary uppercase">AVAILABLE NOW Â· PRE-RELEASE DEBUG</span>
+            <p class="font-body text-body-md text-on-surface mt-gutter-xs">
+              The pre-release debug APK is available for direct download above. Official release builds and verifiable SHA-256 checksums will follow.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <footer class="bg-surface-container-low double-rule-top border-t border-outline mt-section-md">
+      <div class="max-w-6xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <div class="space-y-gutter-xs">
+          <span class="font-display text-title-md text-on-surface font-bold block">THE SENTINEL Â· SENTINELPAY</span>
+          <p class="font-body text-body-md text-on-surface-variant">
+            SentinelPay flags warning signs. It cannot guarantee a payment is safe.
+          </p>
+        </div>
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg font-label text-label-lg uppercase">
+          <a href="#sec-research" class="text-on-surface-variant hover:text-on-surface">About</a>
+          <a href="#sec-faq-ending" class="text-on-surface-variant hover:text-on-surface">Privacy</a>
+          <a href="#sec-faq-ending" class="text-on-surface-variant hover:text-on-surface">Terms</a>
+          <a href="#sec-download-coupon" class="text-on-surface-variant hover:text-on-surface">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+
+    function toggleBroadsheetNav() {
+      const d = document.getElementById('mobile-nav-drawer');
+      const b = document.getElementById('mobile-nav-btn');
+      if (!d || !b) return;
+      const hidden = d.hasAttribute('hidden');
+      if (hidden) { d.removeAttribute('hidden'); b.setAttribute('aria-expanded', 'true'); }
+      else { d.setAttribute('hidden', ''); b.setAttribute('aria-expanded', 'false'); }
+    }
+
+    function showReleaseNote() {
+      const note = document.getElementById('release-status-note');
+      if (note) note.removeAttribute('hidden');
+    }
+
+    function filterDispatches(cat, btn) {
+      document.querySelectorAll('.dispatch-filter-btn').forEach(b => {
+        b.className = 'dispatch-filter-btn px-gutter-md py-gutter-xs border border-outline bg-surface-container-low text-on-surface font-label text-label-lg uppercase hover:bg-surface-container';
+      });
+      if (btn) {
+        btn.className = 'dispatch-filter-btn px-gutter-md py-gutter-xs border border-primary bg-primary text-on-primary font-label text-label-lg uppercase';
+      }
+      document.querySelectorAll('.dispatch-card').forEach(card => {
+        const match = cat === 'all' || card.getAttribute('data-dispatch-cat') === cat;
+        if (match) card.removeAttribute('hidden');
+        else card.setAttribute('hidden', '');
+      });
+    }
+
+    const SPECIMENS = {
+      utility: {
+        badge: '3 WARNING SIGNS Â· RED PENCIL',
+        badgeClass: 'font-mono-ledger text-label-sm text-error uppercase',
+        html: '"Your electricity meter will be disconnected <span class=\\"red-underline font-semibold\\">tonight at 9:30 PM</span>. Call <span class=\\"red-underline font-semibold\\">officer +91 98XXX-00412</span> or pay Rs 1,280 via <span class=\\"red-underline font-semibold\\">utility-bill-desk[.]example</span> immediately."',
+        notes: [
+          { title: '1. Artificial deadline ("tonight at 9:30 PM")', body: 'Creates panic so you skip checking your official utility portal.', danger: true },
+          { title: '2. Personal callback ("+91 98XXX-00412")', body: 'Redirects you to an unverified mobile number instead of a published helpline.', danger: true },
+          { title: '3. Unrecognized link ("utility-bill-desk[.]example")', body: 'Domain does not match any official electricity board record.', danger: true }
+        ]
+      },
+      vendor: {
+        badge: '2 WARNING SIGNS Â· CHANGED PAYEE',
+        badgeClass: 'font-mono-ledger text-label-sm text-error uppercase',
+        html: '"From Apex Studio Supply: Please settle Invoice #408 (Rs 42,000) <span class=\\"red-underline font-semibold\\">today before 5 PM</span> to our <span class=\\"red-underline font-semibold\\">updated account ending 8841</span>."',
+        notes: [
+          { title: '1. Payee account mismatch (â€¢â€¢â€¢â€¢ 8841 vs saved â€¢â€¢â€¢â€¢ 3910)', body: 'Your local ledger shows Apex Studio Supply used account â€¢â€¢â€¢â€¢ 3910 on 14 Nov.', danger: true },
+          { title: '2. Same-day urgency ("today before 5 PM")', body: 'Pressures you to wire funds before calling the supplierâ€™s saved office number.', danger: true }
+        ]
+      },
+      clean: {
+        badge: '0 WARNING SIGNS Â· KNOWN PAYEE',
+        badgeClass: 'font-mono-ledger text-label-sm text-primary uppercase',
+        html: '"Monthly retainer receipt from K. Mehta &amp; Sons for Rs 12,500 to saved account â€¢â€¢â€¢â€¢ 2044. Reference #M-119."',
+        notes: [
+          { title: '1. Local ledger match (K. Mehta & Sons Â· â€¢â€¢â€¢â€¢ 2044)', body: 'Beneficiary name and account suffix match your verified local record.', danger: false },
+          { title: '2. No artificial deadline or external link', body: 'Proceed only if you recognize this monthly retainer.', danger: false }
+        ]
+      }
+    };
+
+    function renderWorkbench(badgeText, badgeClass, html, notes) {
+      const b = document.getElementById('workbench-status-badge');
+      const t = document.getElementById('workbench-annotated-text');
+      const list = document.getElementById('workbench-notes-list');
+      if (b) { b.textContent = badgeText; b.className = badgeClass; }
+      if (t) { t.innerHTML = html; }
+      if (list) {
+        list.innerHTML = notes.map(n => `
+          <div class="p-gutter-sm bg-surface-container-low border-l-4 ${n.danger ? 'border-error' : 'border-primary'}">
+            <span class="font-mono-ledger text-label-sm ${n.danger ? 'text-error' : 'text-primary'} block">${n.title}</span>
+            <p class="font-body text-body-md text-on-surface-variant">${n.body}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function loadSpecimen(key, btn) {
+      document.querySelectorAll('.specimen-preset-btn').forEach(b => {
+        b.className = 'specimen-preset-btn px-gutter-md py-gutter-xs border border-outline bg-surface-container-low text-on-surface font-label text-label-lg uppercase hover:bg-surface-container';
+      });
+      if (btn) {
+        btn.className = 'specimen-preset-btn px-gutter-md py-gutter-xs border border-primary bg-primary text-on-primary font-label text-label-lg uppercase';
+      }
+      const s = SPECIMENS[key];
+      if (s) renderWorkbench(s.badge, s.badgeClass, s.html, s.notes);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function examineCustomText() {
+      const input = document.getElementById('custom-specimen-input');
+      if (!input) return;
+      const raw = input.value.trim();
+      if (!raw) return;
+      document.querySelectorAll('.specimen-preset-btn').forEach(b => {
+        b.className = 'specimen-preset-btn px-gutter-md py-gutter-xs border border-outline bg-surface-container-low text-on-surface font-label text-label-lg uppercase hover:bg-surface-container';
+      });
+      let safe = escapeHtml(raw);
+      const notes = [];
+      const urgencyRe = /\b(urgent|immediately|tonight|within \d+ hours?|before \d+\s?(?:am|pm)|disconnected|blocked|suspended)\b/gi;
+      const linkRe = /([a-z0-9.-]+(?:\[\.\]|\.)(?:example|xyz|top|tk|click|link|info|in|com)(?:\/[^\s]*)?)/gi;
+      const phoneRe = /(\+91[\s-]?\d{5}[\s-]?\d{5}|\+?\d{10,12})/g;
+
+      if (urgencyRe.test(raw)) {
+        safe = safe.replace(urgencyRe, '<span class="red-underline font-semibold">$1</span>');
+        notes.push({ title: `${notes.length + 1}. Urgency or cutoff language`, body: 'Deadline pressure is a common sign of social engineering.', danger: true });
+      }
+      if (linkRe.test(raw)) {
+        safe = safe.replace(linkRe, '<span class="red-underline font-semibold">$1</span>');
+        notes.push({ title: `${notes.length + 1}. External payment or verification link`, body: 'Verify domains independently instead of tapping links inside messages.', danger: true });
+      }
+      if (phoneRe.test(raw)) {
+        safe = safe.replace(phoneRe, '<span class="red-underline font-semibold">$1</span>');
+        notes.push({ title: `${notes.length + 1}. Embedded callback number`, body: 'Never call a number supplied in an unsolicited payment demand.', danger: true });
+      }
+      if (notes.length === 0) {
+        notes.push({ title: 'Insufficient Data Â· No structural signs matched', body: 'No urgency, link, or callback patterns matched, but first-time payees still require independent verification.', danger: false });
+        renderWorkbench('INSUFFICIENT DATA Â· VERIFY PAYEE', 'font-mono-ledger text-label-sm text-on-surface-variant uppercase', '"' + safe + '"', notes);
+      } else {
+        renderWorkbench(`${notes.length} WARNING SIGN${notes.length > 1 ? 'S' : ''} Â· RED PENCIL`, 'font-mono-ledger text-label-sm text-error uppercase', '"' + safe + '"', notes);
+      }
+    }
+
+    // Reading progress & scroll-spy
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('reading-progress');
+      if (bar) {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+        bar.style.width = pct.toFixed(1) + '%';
+      }
+    }, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      const spyLinks = document.querySelectorAll('.nav-spy-link');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            spyLinks.forEach(l => {
+              if (l.getAttribute('data-nav-section') === id) {
+                l.className = 'nav-spy-link font-label text-label-lg uppercase text-primary font-semibold border-b-2 border-primary pb-0.5';
+              } else {
+                l.className = 'nav-spy-link font-label text-label-lg uppercase text-on-surface-variant hover:text-on-surface pb-0.5';
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-25% 0px -60% 0px' });
+      ['sec-home', 'sec-problems', 'sec-product', 'sec-impact', 'sec-research', 'sec-reviews', 'sec-faq-ending'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) obs.observe(el);
+      });
+    }
+  </script>
+
+
+</body></html>
